@@ -356,11 +356,13 @@ function renderSpec(){
 }
 
 function chargerPaypal(id){return new Promise((ok,ko)=>{if(window.paypal)return ok();const s=document.createElement("script");s.src="https://www.paypal.com/sdk/js?client-id="+encodeURIComponent(id)+"&currency=EUR&intent=capture&locale=fr_BE&disable-funding=credit,paylater";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function chargerQr(){return new Promise((ok,ko)=>{if(window.QRCode)return ok();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function qrPaiement(el,num){try{await chargerQr();const d=document.createElement("div");d.style.cssText="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin-top:6px";el.appendChild(d);new QRCode(d,{text:"https://vaudree2.github.io/saint-gilles/paiement.html?c="+num,width:150,height:150})}catch(e){}}
 async function payerPaypal(r,parent,avant){
   parent=parent||$("cBody");if(avant===undefined)avant=$("cBack");
-  const box=document.createElement("div");box.style.cssText="margin:14px 0";box.innerHTML='<p><b>💳 Payer maintenant ('+eur(r.total)+')</b></p><div id="ppBtn"></div><p class="small" id="ppMsg" style="margin:8px 0 0"></p>';
+  const box=document.createElement("div");box.style.cssText="margin:14px 0";box.innerHTML='<p><b>💳 Payer maintenant ('+eur(r.total)+')</b></p><div id="ppBtn"></div><p class="small" id="ppMsg" style="margin:8px 0 0"></p><div class="small" id="ppQr" style="margin-top:10px;text-align:center">📱 Ou scannez ce code avec votre téléphone pour payer :<br></div>';
   parent.insertBefore(box,avant);
-  const msg=t=>{$("ppMsg").textContent=t};
+  const msg=t=>{$("ppMsg").textContent=t};qrPaiement($("ppQr"),r.num);
   try{
     await chargerPaypal(r.paypal);
     paypal.Buttons({
