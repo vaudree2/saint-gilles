@@ -28,6 +28,8 @@ label{display:grid;gap:5px;font-weight:600;color:var(--gold-light);font-size:14p
 .row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel);margin-bottom:8px}
 .th{width:56px;height:56px;border-radius:10px;background:#222;object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:26px}
 img.th{background:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:4px}.chip{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--gold-light);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}.chip.on{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.pen{background:none;border:1px solid var(--border);border-radius:8px;cursor:pointer;margin-left:6px;padding:1px 7px;font-size:15px}.fl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.fl label{font-size:12px;color:var(--muted,#bcbcbc);display:grid;gap:2px;font-weight:600}.fl input{padding:6px 8px;width:84px}
 .nm{font-weight:700;color:var(--gold-light);cursor:pointer;background:none;border:0;padding:0;text-align:left;font:inherit;font-weight:700}
 .sm{font-size:13px;color:var(--muted)}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
@@ -66,7 +68,7 @@ a{color:var(--gold-light)}
   <div class="tabs"><button class="tab on" data-t="p" type="button">🍺 Produits</button><button class="tab" data-t="c" type="button">🧾 Commandes <span id="nNew"></span></button><button class="tab" data-t="d" type="button">✉️ Demandes <span id="nDem"></span></button></div>
 
   <div id="tP">
-    <div class="bar"><button class="btn" id="add" type="button">➕ Ajouter un produit</button><button class="btn alt" id="lot" type="button">📷 Ajouter des photos d'un coup</button><input class="grow" id="s" type="search" placeholder="🔍 Chercher…"><select id="fv" aria-label="Filtrer" style="width:auto"><option value="">Tous</option><option value="oui">Visibles</option><option value="non">Masqués</option><option value="prix0">Prix à 0 €</option></select></div><div class="sm" id="cnt" style="margin-bottom:8px"></div>
+    <div class="bar"><button class="btn" id="add" type="button">➕ Ajouter un produit</button><button class="btn alt" id="lot" type="button">📷 Ajouter des photos d'un coup</button><input class="grow" id="s" type="search" placeholder="🔍 Chercher…"><select id="fv" aria-label="Filtrer" style="width:auto"><option value="">Tous</option><option value="oui">Visibles</option><option value="non">Masqués</option><option value="prix0">Prix à 0 €</option></select></div><div class="chips" id="rubs" role="tablist" aria-label="Rubriques"></div><div class="sm" id="cnt" style="margin-bottom:8px"></div>
     <input type="file" id="lotF" accept="image/*" multiple class="hide">
     <div class="msg ok hide" id="lotM" role="status"></div>
     <div id="list"></div>
@@ -153,15 +155,22 @@ async function charger(){
     liste();commandes(true);
   }catch(e){$("list").innerHTML='<div class="msg err">Chargement impossible. Rechargez la page.</div>'}
 }
+let rubA="";
+function chips(){
+  const cnt={};PROD.forEach(p=>cnt[p.type]=(cnt[p.type]||0)+1);
+  $("rubs").innerHTML=`<button type="button" class="chip ${rubA===""?"on":""}" data-r="">Tout (${PROD.length})</button>`+Object.keys(LAB).map(k=>`<button type="button" class="chip ${rubA===k?"on":""}" data-r="${k}">${LAB[k]} (${cnt[k]||0})</button>`).join("");
+}
+$("rubs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;rubA=b.dataset.r;liste()});
 function liste(){
+  chips();
   const q=$("s").value.trim().toLowerCase();
-  const fv=$("fv").value,ok=p=>(!q||`${p.nom} ${p.categorie} ${p.brasserie}`.toLowerCase().includes(q))&&(!fv||(fv==="oui"?p.visible:fv==="non"?!p.visible:p.prix===0));
+  const fv=$("fv").value,ok=p=>(!rubA||p.type===rubA)&&(!q||`${p.nom} ${p.categorie} ${p.brasserie}`.toLowerCase().includes(q))&&(!fv||(fv==="oui"?p.visible:fv==="non"?!p.visible:p.prix===0));
   const tous=PROD.filter(ok),l=tous.slice(0,300),nv=PROD.filter(p=>p.visible).length;
   $("cnt").textContent=PROD.length?`${tous.length} produit${tous.length>1?"s":""}${tous.length>300?" (les 300 premiers sont affichés : précisez la recherche)":""} · ${nv} visible${nv>1?"s":""} dans la boutique`:"";
   if(!PROD.length){$("list").innerHTML='<div class="card">Aucun produit. Touchez « ➕ Ajouter un produit ».</div>';return}
   $("list").innerHTML=l.map(p=>`<div class="row"><${p.photo?`img class="th" src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer"`:'div class="th"'}>${p.photo?"":"🍺"}${p.photo?"":"</div>"}
-   <div><button class="nm" type="button" data-e="${esc(p.id)}">${esc(p.nom)}</button><div class="sm">${LAB[p.type]||p.type}${p.categorie?" · "+esc(p.categorie):""}${p.prix_barre>p.prix?" · promo":""}</div>
-   <div class="sm" style="display:flex;align-items:center;gap:6px;margin:3px 0">Prix € <input class="pi" data-p="${esc(p.id)}" value="${String(p.prix).replace(".",",")}" inputmode="decimal" aria-label="Prix de ${esc(p.nom)}" style="width:90px;padding:6px 8px"></div>
+   <div><button class="nm" type="button" data-e="${esc(p.id)}">${esc(p.nom)}</button><button class="pen" type="button" data-e="${esc(p.id)}" aria-label="Modifier ${esc(p.nom)}" title="Modifier">✏️</button><div class="sm">${LAB[p.type]||p.type}${p.categorie?" · "+esc(p.categorie):""}${p.prix_barre>p.prix?" · promo":""}</div>
+   <div class="fl"><label>Prix €<input class="pi" data-p="${esc(p.id)}" data-f="prix" value="${String(p.prix).replace(".",",")}" inputmode="decimal" aria-label="Prix de ${esc(p.nom)}"></label><label>Alcool %<input class="pi" data-p="${esc(p.id)}" data-f="alcool" value="${p.alcool===""||p.alcool==null?"":String(p.alcool).replace(".",",")}" inputmode="decimal" aria-label="Degré d'alcool de ${esc(p.nom)}"></label><label>Volume cl<input class="pi" data-p="${esc(p.id)}" data-f="volume_cl" value="${p.volume_cl?String(p.volume_cl).replace(".",","):""}" inputmode="decimal" aria-label="Volume de ${esc(p.nom)}"></label><label>Stock<input class="pi" data-p="${esc(p.id)}" data-f="stock" value="${p.stock===null?"":p.stock}" placeholder="illimité" inputmode="numeric" aria-label="Stock de ${esc(p.nom)}"></label></div>
    <div><span class="pill ${p.visible?"on1":"off1"}">${p.visible?"Visible":"Masqué"}</span> <span class="pill ${p.stock!==null&&p.stock<=3?"low1":"on1"}">Stock : ${p.stock===null?"illimité":p.stock}</span></div></div>
    <button class="btn alt" type="button" data-t="${esc(p.id)}" aria-label="${p.visible?"Masquer":"Afficher"}">${p.visible?"👁 Masquer":"Afficher"}</button></div>`).join("")||'<div class="card">Aucun résultat.</div>';
 }
@@ -172,13 +181,17 @@ $("list").addEventListener("click",async e=>{
     const r=await api({action:"b_save",produit:{...p,visible:!p.visible}});if(r.ok)await charger();else{alert("Échec de l'enregistrement.");t.disabled=false}}
 });
 $("list").addEventListener("change",async e=>{
-  const i=e.target.closest(".pi");if(!i)return;const p=PROD.find(x=>x.id===i.dataset.p),v=parseFloat(i.value.replace(",","."));
-  if(!p||isNaN(v)||v<0){i.value=String(p.prix).replace(".",",");return}
-  i.disabled=true;const r=await api({action:"b_save",produit:{...p,prix:v}});
-  if(r.ok){p.prix=v;i.style.borderColor="#6fcf8e"}else{alert("Échec de l'enregistrement du prix.");i.value=String(p.prix).replace(".",",")}
+  const i=e.target.closest(".pi");if(!i)return;const p=PROD.find(x=>x.id===i.dataset.p),f=i.dataset.f,raw=i.value.trim().replace(",",".");if(!p)return;
+  const avant=f==="stock"?(p.stock===null?"":p.stock):(p[f]===""||p[f]==null||(p[f]===0&&f!=="prix")?"":p[f]);
+  let v;
+  if(f==="stock"){if(raw==="")v=null;else{v=parseInt(raw,10);if(isNaN(v)||v<0){i.value=String(avant).replace(".",",");return}}}
+  else if(raw===""&&f!=="prix")v="";
+  else{v=parseFloat(raw);if(isNaN(v)||v<0||(f==="alcool"&&v>100)||(f==="prix"&&v>=10000)){i.value=String(avant).replace(".",",");return}}
+  i.disabled=true;const r=await api({action:"b_save",produit:{...p,[f]:v}});
+  if(r.ok){p[f]=v;i.style.borderColor="#6fcf8e"}else{alert("Échec de l'enregistrement.");i.value=String(avant).replace(".",",")}
   i.disabled=false;
 });
-$("add").onclick=()=>ouvrir("");
+$("add").onclick=()=>{ouvrir("");if(rubA&&TYPES.includes(rubA))$("type").value=rubA};
 /* Ajout en lot : une photo = un produit masqué, nom tiré du nom du fichier, prix à 0 à compléter */
 $("lot").onclick=()=>$("lotF").click();
 function nomDepuis(fn){return fn.replace(/\.[^.]+$/,"").replace(/[_\-+]+/g," ").replace(/\s+/g," ").trim().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase())}
