@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beer Shop'E by Vaudrée 2 | Bières belges, box et cadeaux</title>
-<meta name="description" content="Beer Shop'E by Vaudrée 2 à Liège : bières belges, bières pour amateurs, verres, box et cadeaux. Commandez en ligne, retrait au restaurant ou livraison à convenir.">
+<meta name="description" content="Beer Shop'E by Vaudrée 2 à Liège : bières belges, bières pour amateurs, verres, box et cadeaux. Commandez en ligne, retrait à la brasserie ou livraison gratuite sur Liège.">
 <style>
 :root{--gold:#d6b36a;--gold-light:#f1dba5;--panel:#1b1b1b;--muted:#bcbcbc;--border:#49402d;--err:#ff9b8c;--ok:#6fcf8e;--hot:#ff8a1f}
 *{box-sizing:border-box}
@@ -111,11 +111,11 @@ label.chk input{width:auto;margin-top:3px}
   <a class="back" href="accueil-qr.html">← Retour</a>
   <section class="hero">
     <h1>Beer Shop'E by Vaudrée 2</h1>
-    <p>Bières belges, sélection pour amateurs, verres, box et idées cadeaux. Choisissez, commandez, et récupérez au restaurant.</p>
+    <p>Bières belges, vins et alcools soigneusement sélectionnés, bières d'amateur, verres, box et idées cadeaux. Commandez en toute simplicité, payez en ligne en toute sécurité, puis <b>récupérez votre commande à la brasserie</b> ou <b>faites-vous livrer, gratuitement sur Liège</b>.</p>
   </section>
   <div class="perks">
-    <div class="perk"><b>🏪 Retrait gratuit</b>au Vaudrée 2, Rue Saint-Gilles 149</div>
-    <div class="perk"><b>🚚 Livraison à convenir</b>nous vous confirmons le prix et le délai</div>
+    <div class="perk"><b>🏪 Retrait gratuit</b>à la brasserie, Rue Saint-Gilles 149</div>
+    <div class="perk"><b>🚚 Livraison gratuite sur Liège</b>ailleurs : prix confirmé avant paiement</div>
     <div class="perk"><b>🎁 Idées cadeaux</b>box et coffrets pour toutes les occasions</div>
   </div>
 
@@ -262,7 +262,7 @@ function renderCart(msgErr){
   +`<div class="tot"><span>Total</span><span>${eur(cartTotal())}</span></div>
   <form class="f" id="cf" novalidate>
     <div class="hp" aria-hidden="true"><input id="hp" tabindex="-1" autocomplete="off"></div>
-    <div class="seg"><label><input type="radio" name="mode" value="retrait" checked>🏪 Retrait<br><span class="small">gratuit</span></label><label><input type="radio" name="mode" value="livraison">🚚 Livraison<br><span class="small">prix à convenir</span></label></div>
+    <div class="seg"><label><input type="radio" name="mode" value="retrait" checked>🏪 Retrait<br><span class="small">gratuit</span></label><label><input type="radio" name="mode" value="livraison">🚚 Livraison<br><span class="small">gratuite sur Liège</span></label></div>
     <label id="lAdr" class="hide">Adresse de livraison<input id="adr" autocomplete="street-address"></label>
     <label>Nom et prénom<input id="nom" autocomplete="name" required></label>
     <label>GSM<input id="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
@@ -270,7 +270,7 @@ function renderCart(msgErr){
     <label>Jour souhaité (retrait ou livraison)<input id="jour" placeholder="Ex. : samedi après-midi"></label>
     <label>Remarque<textarea id="msg"></textarea></label>
     <label class="chk"><input type="checkbox" id="age18"> <span>Je confirme avoir <b>18 ans ou plus</b>.</span></label>
-    <p class="small" style="margin:0">Nous confirmons votre commande par téléphone ou e-mail. Paiement à la confirmation : virement ou sur place au retrait. Le prix de la livraison est communiqué avant tout paiement.</p>
+    <p class="small" style="margin:0">Nous confirmons votre commande par téléphone ou e-mail. Paiement à la confirmation : virement ou sur place au retrait. La livraison est gratuite sur Liège ; pour une autre commune, le prix vous est communiqué avant tout paiement.</p>
     <div class="msg err ${msgErr?"":"hide"}" id="cErr" role="alert">${esc(msgErr||"")}</div>
     <button class="btn" id="cSend" type="submit">Envoyer ma commande</button>
     <button class="btn alt" id="cBack" type="button">Continuer mes achats</button>
@@ -317,7 +317,7 @@ function renderSpec(){
   <div><b style="color:var(--gold-light)">Vos goûts</b> <span class="small">(cochez ce que vous aimez)</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">${GOUTS.map(g=>`<label class="chk"><input type="checkbox" name="g" value="${esc(g)}"> <span>${esc(g)}</span></label>`).join("")}</div></div>
   <label>Précisions (facultatif)<textarea id="aM" rows="3" maxlength="400" placeholder="Ex. : pas de bières trop amères, plutôt des 33 cl…"></textarea></label>
   ${contact("a",true)}
-  <div class="seg"><label><input type="radio" name="am" value="retrait" checked> 🏪 Retrait gratuit</label><label><input type="radio" name="am" value="livraison"> 🚚 Livraison à convenir</label></div>
+  <div class="seg"><label><input type="radio" name="am" value="retrait" checked> 🏪 Retrait gratuit</label><label><input type="radio" name="am" value="livraison"> 🚚 Livraison (gratuite sur Liège)</label></div>
   <label id="aAdrL" class="hide">Adresse de livraison<input id="aAdr" autocomplete="street-address"></label>
   <label>Jour souhaité (facultatif)<input id="aJ" maxlength="40" placeholder="Ex. : samedi"></label>
   <label class="chk"><input type="checkbox" id="aAge"> <span>Je confirme avoir <b>18 ans ou plus</b>.</span></label>
