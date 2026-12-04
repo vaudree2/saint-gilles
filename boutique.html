@@ -87,6 +87,7 @@ label.chk input{width:auto;margin-top:3px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<script src="accessoires-amazon.js" defer></script>
 </head>
 <body>
 <div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="ageT">
@@ -135,6 +136,7 @@ label.chk input{width:auto;margin-top:3px}
   <div class="count" id="count" aria-live="polite"></div>
   <div class="grid" id="grid"></div>
   <div class="empty hide" id="empty"></div>
+  <section id="amz" class="hide"></section>
 
   <p class="legal"><b>L'abus d'alcool est dangereux pour la santé. À consommer avec modération. Interdit aux moins de 18 ans.</b><br>Vaudrée 2 · Rue Saint-Gilles 149, 4000 Liège · <a href="tel:+3242231880" style="color:var(--gold-light)">04 223 18 80</a><br><a href="conditions-beer-shop.html" style="color:var(--gold-light)">Conditions de vente, livraison et retours</a></p>
 </div>
@@ -152,8 +154,8 @@ label.chk input{width:auto;margin-top:3px}
 
 <script>
 const RELAY="https://script.google.com/macros/s/AKfycbzXen9dOpO1mTNLge5T1pz2hFPXmG7fR9rPAGoNKj6j9ky5Njp3qphzv7p22I6eSq6YlQ/exec";
-const RUBRIQUES=[["tout","Tout"],["biere","🍺 Bières"],["amateur","🥇 Amateur"],["vin","🍷 Vins"],["alcool","🥃 Alcools"],["verre","🥂 Verres"],["box","📦 Box"],["panier","🧺 Paniers cadeaux"],["bon","🎟️ Bons cadeaux"],["cadeau","🎁 Cadeaux"],["promo","🔥 Promos"],["assort","🧩 Assortiment"],["demande","✉️ Demande spéciale"],["event","🎉 Événements"]];
-const TOUJOURS=["amateur","verre","panier","bon","assort","demande","event"],SPEC=["assort","demande","event"];
+const RUBRIQUES=[["tout","Tout"],["biere","🍺 Bières"],["amateur","🥇 Amateur"],["vin","🍷 Vins"],["alcool","🥃 Alcools"],["verre","🥂 Verres"],["accessoire","🧰 Accessoires"],["box","📦 Box"],["panier","🧺 Paniers cadeaux"],["bon","🎟️ Bons cadeaux"],["cadeau","🎁 Cadeaux"],["promo","🔥 Promos"],["assort","🧩 Assortiment"],["demande","✉️ Demande spéciale"],["event","🎉 Événements"]];
+const TOUJOURS=["amateur","verre","accessoire","panier","bon","assort","demande","event"],SPEC=["assort","demande","event"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>(Math.round(n*100)/100).toFixed(2).replace(".",",")+" €";
@@ -214,19 +216,25 @@ function filtrer(){
   if(s==="pa")l.sort((x,y)=>x.prix-y.prix);else if(s==="pd")l.sort((x,y)=>y.prix-x.prix);else if(s==="nom")l.sort((x,y)=>x.nom.localeCompare(y.nom,"fr"));
   return l;
 }
-const ICON={biere:"🍺",amateur:"🥇",vin:"🍷",alcool:"🥃",verre:"🥂",box:"📦",panier:"🧺",bon:"🎟️",cadeau:"🎁"};
+const ICON={biere:"🍺",amateur:"🥇",vin:"🍷",alcool:"🥃",verre:"🥂",accessoire:"🧰",box:"📦",panier:"🧺",bon:"🎟️",cadeau:"🎁"};
 function meta(p){return [p.categorie,p.brasserie,p.volume_cl?String(p.volume_cl).replace(".",",")+" cl":"",p.alcool!==""&&p.alcool!=null?String(p.alcool).replace(".",",")+" %":""].filter(Boolean).map(esc).join(" · ")}
 function imgTag(p){return p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nom)}" loading="lazy" referrerpolicy="no-referrer">`:ICON[p.type]||"🍺"}
-const VIDE={amateur:"Notre sélection pour amateurs (vieilles bières de cave) arrive bientôt.",verre:"Nos verres arrivent bientôt.",panier:"Nos paniers cadeaux arrivent bientôt.",bon:"Nos bons cadeaux arrivent bientôt."};
+const VIDE={amateur:"Notre sélection pour amateurs (vieilles bières de cave) arrive bientôt.",verre:"Nos verres arrivent bientôt.",accessoire:"Nos accessoires arrivent bientôt.",panier:"Nos paniers cadeaux arrivent bientôt.",bon:"Nos bons cadeaux arrivent bientôt."};
+function amazon(L){
+  const b=$("amz");if(!L.length){b.classList.add("hide");b.innerHTML="";return}
+  b.classList.remove("hide");
+  b.innerHTML=`<h2 style="font-family:Georgia,serif;color:var(--gold-light);margin:22px 0 4px">🛒 Notre sélection Amazon</h2><p class="small" style="margin:0 0 10px">Ces articles sont vendus et expédiés par Amazon : en cliquant, vous quittez notre boutique.</p>
+  <div class="grid">`+L.map(a=>`<article class="pc"><div class="ph" style="display:flex;align-items:center;justify-content:center;font-size:54px;min-height:110px;background:#1d1a14">🛒</div><div class="pb"><div class="pn" style="cursor:default">${esc(a.nom)}</div>${a.desc?`<div class="pm">${esc(a.desc)}</div>`:""}<a class="add" href="${esc(a.url)}" target="_blank" rel="sponsored nofollow noopener" style="display:block;text-align:center;text-decoration:none">Voir sur Amazon</a></div></article>`).join("")+`</div><p class="small" style="margin-top:12px">En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Prix et disponibilité : voir sur Amazon.</p>`;
+}
 function render(){
   const g=$("grid"),em=$("empty"),sp=SPEC.includes(rub);
   $("spec").classList.toggle("hide",!sp);["tools","count","grid"].forEach(i=>$(i).classList.toggle("hide",sp));
-  if(sp){em.classList.add("hide");if($("spec").dataset.r!==rub){$("spec").dataset.r=rub;renderSpec()}return}
+  if(sp){$("amz").classList.add("hide");em.classList.add("hide");if($("spec").dataset.r!==rub){$("spec").dataset.r=rub;renderSpec()}return}
   if(rub==="panier"||rub==="bon")$("spec").innerHTML="";
   if(erreurChargement){g.innerHTML="";em.classList.remove("hide");em.innerHTML="La boutique n'a pas pu se charger. Vérifiez votre connexion et rechargez la page, ou appelez-nous au 04 223 18 80.";$("count").textContent="";return}
   if(!PROD.length&&loaded){g.innerHTML="";em.classList.remove("hide");em.innerHTML="<b>La boutique ouvre bientôt !</b><br>Revenez très vite, ou appelez-nous au 04 223 18 80.";$("count").textContent="";return}
   const l=filtrer();$("count").textContent=loaded?`${l.length} produit${l.length>1?"s":""}`:"Chargement…";
-  em.classList.toggle("hide",l.length>0||!loaded);em.innerHTML=VIDE[rub]&&!PROD.some(p=>p.type===rub)?VIDE[rub]+"<br>Appelez-nous au 04 223 18 80 pour toute demande.":"Aucun produit ne correspond. Essayez d'enlever un filtre.";
+  const AM=rub==="accessoire"?(window.AMAZON||[]):[];em.classList.toggle("hide",l.length>0||!loaded||AM.length>0);amazon(AM);em.innerHTML=VIDE[rub]&&!PROD.some(p=>p.type===rub)?VIDE[rub]+"<br>Appelez-nous au 04 223 18 80 pour toute demande.":"Aucun produit ne correspond. Essayez d'enlever un filtre.";
   g.innerHTML=l.map(p=>{
     const promo=p.prix_barre>p.prix,rem=promo?Math.round((1-p.prix/p.prix_barre)*100):0,d=dispo(p);
     return `<article class="pc"><button class="ph" type="button" data-v="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}">${imgTag(p)}${promo?`<span class="badge">-${rem} %</span>`:""}${d>0&&d<=3?`<span class="badge low">Plus que ${d}</span>`:""}</button>
@@ -270,7 +278,7 @@ function renderCart(msgErr){
     <label>Jour souhaité (retrait ou livraison)<input id="jour" placeholder="Ex. : samedi après-midi"></label>
     <label>Remarque<textarea id="msg"></textarea></label>
     <label class="chk"><input type="checkbox" id="age18"> <span>Je confirme avoir <b>18 ans ou plus</b>.</span></label>
-    <p class="small" style="margin:0">Nous confirmons votre commande par téléphone ou e-mail. Paiement à la confirmation : virement ou sur place au retrait. La livraison est gratuite sur Liège ; pour une autre commune, le prix vous est communiqué avant tout paiement.</p>
+    <p class="small" style="margin:0">Après l'envoi, vous pouvez payer tout de suite en ligne (PayPal ou carte) ; sinon, nous vous confirmons la commande et vous payez par virement ou sur place au retrait. La livraison est gratuite sur Liège ; pour une autre commune, le prix vous est communiqué avant tout paiement.</p>
     <div class="msg err ${msgErr?"":"hide"}" id="cErr" role="alert">${esc(msgErr||"")}</div>
     <button class="btn" id="cSend" type="submit">Envoyer ma commande</button>
     <button class="btn alt" id="cBack" type="button">Continuer mes achats</button>
