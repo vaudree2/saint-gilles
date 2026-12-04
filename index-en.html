@@ -1,45 +1,53 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <meta name="description" content="Le Vaudrée 2 – Brasserie-restaurant in Liège. Authentic Belgian cuisine, online reservations, quick order and photo gallery.">
-  <meta name="keywords" content="restaurant Liège, brasserie, Belgian cuisine, carbonnade, beers, reservation, online order">
-  <meta name="author" content="Le Vaudrée 2">
-  
-  <!-- SEO & Social Media -->
-  <meta property="og:title" content="Le Vaudrée 2 – Brasserie-restaurant in Liège">
-  <meta property="og:description" content="Since 1990, our iconic brasserie-restaurant in the heart of Liège welcomes you in a friendly and gourmet atmosphere.">
-  <meta property="og:image" content="images/logo_vaudree2.png">
-  <meta property="og:url" content="https://www.levaudree2.be">
-  <meta name="twitter:card" content="summary_large_image">
-  
-  <title>Le Vaudrée 2 – Brasserie-restaurant in Liège | Saint-Gilles</title>
-  
-  <!-- Preload & Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://maps.googleapis.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap">
-  <link rel="preload" as="style" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#d4af37">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-  
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<meta content="Le Vaudrée 2 – Brasserie-restaurant in Liège. Authentic Belgian cuisine, online reservations, quick ordering and photo gallery." name="description"/>
+<meta content="restaurant Liège, brasserie, cuisine belge, carbonnade, bières, réservation, commande en ligne" name="keywords"/>
+<meta content="Le Vaudrée 2" name="author"/>
+<!-- SEO & Réseaux sociaux -->
+<meta content="Le Vaudrée 2 – Brasserie-restaurant in Liège" property="og:title"/>
+<meta content="Since 1990, our iconic brasserie-restaurant in the heart of Liège has welcomed you in a friendly, hearty atmosphere." property="og:description"/>
+<meta content="images/logo_vaudree2.png" property="og:image"/>
+<meta content="https://www.levaudree2.be" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Sécurité -->
+<meta content="
+    default-src 'self';
+    script-src 'self' https://maps.googleapis.com https://unpkg.com https://cdn.jsdelivr.net https://cdn-icons-png.flaticon.com 'unsafe-inline';
+    style-src 'self' https://fonts.googleapis.com https://unpkg.com 'unsafe-inline';
+    img-src 'self' data: https:;
+    font-src 'self' https://fonts.gstatic.com;
+    connect-src 'self' https://formspree.io https://maps.googleapis.com https://script.google.com https://script.googleusercontent.com;
+    frame-src 'none';
+    object-src 'none';
+  " http-equiv="Content-Security-Policy"/>
+<meta content="nosniff" http-equiv="X-Content-Type-Options"/>
+<meta content="DENY" http-equiv="X-Frame-Options"/>
+<meta content="strict-origin-when-cross-origin" http-equiv="Referrer-Policy"/>
+<title>Le Vaudrée 2 – Brasserie-Restaurant in Liège | Saint-Gilles</title>
+<!-- Preload & Preconnect -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://maps.googleapis.com" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Poppins:wght@300;400;600&amp;display=swap" rel="preload"/>
+<link as="style" href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="preload"/>
+<!-- Favicon -->
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="#d4af37" name="theme-color"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Poppins:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<style>
     /* ========== RESET & BASE ========== */
     :root { 
-      --brand: #d4af37; /* gold */
-      --accent: #b22222; /* dark red */
-      --gold: #d4af37; /* gold */
+      --brand: #d4af37; /* doré */
+      --accent: #b22222; /* rouge foncé */
+      --gold: #d4af37; /* doré */
       --gold-light: #ffd700;
       --bg: #ffffff;
       --fg: #222222;
@@ -48,6 +56,30 @@
       --transition: 0.25s;
       --shadow: 0 4px 12px rgba(0,0,0,0.12);
       --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    /* ========== CORRECTIONS URGENTES POUR FORMULAIRES ========== */
+    input, textarea, select {
+      z-index: 9999 !important;
+      position: relative !important;
+      pointer-events: auto !important;
+    }
+
+    /* DÉSACTIVER LES ÉLÉMENTS QUI BLOQUENT */
+    div[style*="position:absolute"]:not(.gallery-item):not(.qr-glow):not(.play-icon),
+    div[style*="position:fixed"]:not(.float-actions):not(.theme-toggle):not(.promo-notification) {
+      pointer-events: none !important;
+    }
+
+    /* S'ASSURER QUE LES FORMULAIRES SONT ACCESSIBLES */
+    .contact-form {
+      position: relative;
+      z-index: 100;
+    }
+
+    /* CORRECTION POUR LA NAVIGATION FIXE */
+    body {
+      padding-top: 70px !important;
     }
 
     * { 
@@ -137,6 +169,232 @@
       border: 0;
     }
 
+    /* ========== NAVIGATION BURGER HORIZONTALE ========== */
+    /* MASQUER LE MENU DESKTOP PAR DÉFAUT */
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.98);
+      backdrop-filter: blur(15px);
+      padding: 15px 20px;
+      z-index: 999;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* QUAND LE MENU EST OUVERT - AFFICHAGE HORIZONTAL */
+    .nav-links.show {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    /* ANIMATION D'OUVERTURE */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* STYLE DES LIENS DANS LE MENU BURGER */
+    .nav-links a {
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 600;
+      border-radius: 25px;
+      display: inline-block;
+      transition: all 0.3s ease;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      margin: 3px;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+      border-color: var(--gold);
+    }
+
+    /* BOUTON BURGER STYLISÉ */
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      background: var(--gold);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      margin: 0 auto;
+    }
+
+    .nav-toggle:hover {
+      background: #b8860b;
+      transform: scale(1.05);
+    }
+
+    /* ICONES BURGER ANIMÉES */
+    .burger-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .burger-line {
+      width: 100%;
+      height: 3px;
+      background: #000;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ANIMATION QUAND LE MENU EST OUVERT */
+    .nav-toggle.active .burger-line:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-toggle.active .burger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active .burger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* AMÉNITÉS DANS LE MENU BURGER */
+    .amenities-nav {
+      display: flex;
+      gap: 15px;
+      padding: 10px 0;
+      justify-content: center;
+      width: 100%;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 10px;
+    }
+
+    /* SELECTEUR DE LANGUE DANS LE MENU BURGER */
+    #lang-switch {
+      width: auto;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid var(--gold);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 10px auto 0;
+      display: block;
+      max-width: 200px;
+    }
+
+    /* NAVIGATION PRINCIPALE - TOUJOURS VISIBLE */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 10px 20px;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+      height: 70px;
+    }
+
+    /* LOGO DANS LA NAV */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    /* ZONE DES ACTIONS (BURGER + AMÉNITÉS) */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* AMÉNITÉS VISIBLES SUR TOUS LES ÉCRANS */
+    .amenities-nav-main {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* OVERLAY POUR CLIQUER EN DEHORS */
+    .nav-overlay {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 998;
+      display: none;
+      backdrop-filter: blur(3px);
+    }
+
+    .nav-overlay.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     /* ========== LAYOUT ========== */
     header {
       position: relative;
@@ -153,7 +411,7 @@
     }
     
     header .logo {
-      width: 140px;
+      width: 200px;
       margin-bottom: 20px;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
       transition: transform var(--transition);
@@ -176,59 +434,6 @@
       margin-top: 10px;
       color: #f5f5f5;
       line-height: 1.6;
-    }
-
-    /* Improved Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      background: rgba(212, 175, 55, 0.95);
-      backdrop-filter: blur(10px);
-      box-shadow: var(--shadow);
-      gap: 8px;
-      padding: 12px;
-      transition: all var(--transition);
-    }
-
-    nav.scrolled {
-      padding: 8px;
-      background: rgba(212, 175, 55, 0.98);
-    }
-
-    nav a {
-      color: #fff;
-      padding: 12px 20px;
-      font-weight: 600;
-      border-radius: 30px;
-      display: inline-block;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    nav a::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-      transition: left 0.5s;
-    }
-
-    nav a:hover::before {
-      left: 100%;
-    }
-
-    nav a:hover {
-      background: #a52a2a;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
 
     main {
@@ -266,7 +471,7 @@
       border-radius: 2px;
     }
 
-    /* ========== SPECIAL SECTIONS ========== */
+    /* ========== SECTIONS SPÉCIALES ========== */
     .hero-section {
       background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
       color: white;
@@ -291,6 +496,16 @@
       box-shadow: var(--shadow);
       transition: transform var(--transition), box-shadow var(--transition);
       border: 1px solid rgba(212, 175, 55, 0.1);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+      }
+      50% { 
+        transform: translateY(-12px) rotate(0.5deg); 
+      }
     }
 
     .feature-card:hover {
@@ -304,7 +519,7 @@
       color: var(--brand);
     }
 
-    /* ========== FORMS ========== */
+    /* ========== FORMULAIRES ========== */
     .contact-form {
       max-width: 600px;
       margin: 0 auto;
@@ -380,15 +595,26 @@
       box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
     }
 
-    /* Quick Order Section */
+    /* ========== COMMANDE RAPIDE AMÉLIORÉE ========== */
     #commande { 
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
       border: 2px solid var(--gold);
       border-radius: 20px;
       padding: 50px 40px;
       box-shadow: var(--shadow-lg);
       position: relative;
       overflow: hidden;
+      color: #ffffff;
+    }
+
+    body.dark #commande {
+      background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+      color: #ffffff;
+    }
+
+    body:not(.dark) #commande {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: #222222;
     }
 
     #commande::before {
@@ -400,6 +626,7 @@
       height: 200%;
       background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
       animation: rotate 20s linear infinite;
+      pointer-events: none !important;
     }
 
     @keyframes rotate {
@@ -410,10 +637,10 @@
     #commande h2 {
       position: relative;
       z-index: 1;
+      color: var(--gold);
     }
 
     #commande p {
-      color: var(--fg);
       text-align: center;
       margin-bottom: 30px;
       font-size: 1.1rem;
@@ -422,7 +649,39 @@
       z-index: 1;
     }
 
-    /* ========== GALLERY ========== */
+    /* Indications horaires pour commande rapide */
+    .commande-info {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 4px solid var(--gold);
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      border-radius: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .commande-info p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+
+    /* Précommande express */
+    #commande .pre-lead { max-width: 760px; margin: 0 auto 28px; }
+    .pre-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; position: relative; z-index: 1; }
+    .pre-card { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.45); border-radius: 14px; padding: 20px 18px; text-align: center; }
+    .pre-card h3 { margin: 6px 0 8px; color: var(--gold); font-size: 1.15rem; }
+    #commande .pre-card p { margin: 0; font-size: 0.95rem; text-align: center; }
+    .pre-ico { font-size: 1.9rem; }
+    .pre-cta { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 28px; position: relative; z-index: 1; }
+    .pre-btn { display: inline-block; padding: 16px 30px; border-radius: 999px; background: var(--gold); color: #17130b !important; font-weight: 800; font-size: 1.05rem; text-decoration: none; box-shadow: 0 6px 18px rgba(212,175,55,0.35); transition: transform .2s, background .2s; text-align: center; }
+    .pre-btn:hover { transform: translateY(-2px); background: #e3c158; }
+    .pre-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .pre-note { font-size: 0.9rem; opacity: .85; }
+    @media (prefers-reduced-motion: reduce) { .pre-btn { transition: none; } }
+
+    /* ========== GALLERIE AMÉLIORÉE ========== */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -437,6 +696,22 @@
       box-shadow: var(--shadow);
       transition: all var(--transition);
       aspect-ratio: 4/3;
+      animation: scaleIn 0.8s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from { 
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .gallery-item.video {
+      aspect-ratio: 16/9;
     }
 
     .gallery-item:hover {
@@ -444,7 +719,8 @@
       box-shadow: var(--shadow-lg);
     }
 
-    .gallery img {
+    .gallery img,
+    .gallery video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -456,7 +732,8 @@
       opacity: 1;
     }
 
-    .gallery-item:hover img {
+    .gallery-item:hover img,
+    .gallery-item:hover video {
       transform: scale(1.1);
     }
 
@@ -476,7 +753,30 @@
       transform: translateY(0);
     }
 
-    /* ========== GOOGLE REVIEWS ========== */
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(212, 175, 55, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: white;
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .gallery-item.video:hover .play-icon {
+      opacity: 1;
+    }
+
+    /* ========== AVIS GOOGLE ========== */
     .avis-google {
       background: radial-gradient(circle at top, #0a0a0a 0%, #000 100%);
       color: #fff;
@@ -527,7 +827,7 @@
       position: relative;
     }
 
-    /* QR Code with animated glow */
+    /* QR Code avec halo animé */
     .qr-wrapper {
       position: relative;
       display: inline-block;
@@ -546,6 +846,7 @@
       filter: blur(25px);
       animation: pulseGlow 4s infinite ease-in-out;
       z-index: 0;
+      pointer-events: none;
     }
 
     @keyframes pulseGlow {
@@ -615,7 +916,7 @@
       transform: translateY(-2px);
     }
 
-    /* ========== MAP ========== */
+    /* ========== CARTE ========== */
     #map {
       width: 100%;
       height: 400px;
@@ -623,9 +924,18 @@
       margin-top: 20px;
       box-shadow: var(--shadow);
       border: 2px solid var(--gold);
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* ========== AWARDS ========== */
+    .map-loading {
+      text-align: center;
+      padding: 40px;
+    }
+
+    /* ========== RECOMPENSES ========== */
     .badges {
       display: flex;
       justify-content: center;
@@ -710,7 +1020,7 @@
       font-size: 0.9rem;
     }
 
-    /* ========== FLOATING ACTIONS ========== */
+    /* ========== ACTIONS FLOTTANTES ========== */
     .float-actions {
       position: fixed;
       bottom: 100px;
@@ -780,7 +1090,7 @@
       box-shadow: 0 8px 25px rgba(0,0,0,0.2);
     }
 
-    /* ========== THEME BUTTON ========== */
+    /* ========== BOUTON THÈME ========== */
     .theme-toggle {
       position: fixed;
       bottom: 24px;
@@ -905,7 +1215,7 @@
       color: var(--gold-light);
     }
 
-    /* ========== SOUND BUTTON ========== */
+    /* ========== BOUTON SON ========== */
     #son {
       position: fixed;
       bottom: 20px;
@@ -931,26 +1241,100 @@
       transform: scale(1.1);
     }
 
-    /* ========== MOBILE MENU ========== */
-    .nav-toggle {
-      display: none;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 16px;
-      font-size: 1.5rem;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: all var(--transition);
+    /* Icônes dorées pour les réseaux sociaux */
+    .icon-gold {
+      filter: invert(54%) sepia(92%) saturate(749%) hue-rotate(1deg) brightness(102%) contrast(101%);
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
 
-    .nav-toggle:hover {
-      background: var(--brand);
-      transform: scale(1.05);
+    .icon-gold:hover {
+      transform: scale(1.2);
+      filter: invert(57%) sepia(96%) saturate(800%) hue-rotate(1deg) brightness(105%) contrast(105%);
     }
 
     /* ========== RESPONSIVE ========== */
-    @media (max-width: 768px) {
+    @media (max-width: 1100px) {
+      /* CACHER LE TEXTE DES AMÉNITÉS SUR PETITS ÉCRANS */
+      .amenity-item span.amenity-text {
+        display: none;
+      }
+      
+      .amenity-item {
+        font-size: 1.2rem;
+      }
+      
+      /* POUR LES GRANDS ÉCRANS - AFFICHER LE MENU CLASSIQUE */
+      .nav-toggle {
+        display: flex;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .nav-links.show {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 1101px) {
+      .nav-toggle {
+        display: none;
+      }
+      
+      .nav-links {
+        display: flex !important;
+        position: static;
+        background: transparent;
+        backdrop-filter: none;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        animation: none;
+      }
+      
+      .nav-links a {
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 8px 16px;
+        margin: 0;
+      }
+      
+      .nav-links a:hover {
+        background: var(--gold);
+        color: #000;
+      }
+      
+      .amenities-nav {
+        display: none;
+      }
+      
+      #lang-switch {
+        margin: 0 0 0 15px;
+        display: inline-block;
+        width: auto;
+      }
+      
+      .nav-overlay {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links.show {
+        gap: 8px;
+        padding: 12px 15px;
+      }
+      
+      .nav-links a {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+      
       header {
         min-height: 50vh;
         padding: 40px 20px;
@@ -962,35 +1346,6 @@
       
       header p {
         font-size: 1rem;
-      }
-      
-      .nav-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        background: var(--brand);
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        padding: 20px;
-        border-radius: 0 0 var(--radius) var(--radius);
-        z-index: 1000;
-        box-shadow: var(--shadow-lg);
-      }
-
-      .nav-links.show {
-        display: flex;
-      }
-
-      .nav-links a {
-        text-align: center;
-        padding: 15px;
-        margin: 5px 0;
-        border-radius: var(--radius);
       }
 
       section {
@@ -1064,7 +1419,68 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .nav-links.show {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      
+      .nav-links a {
+        padding: 7px 12px;
+        font-size: 0.85rem;
+        flex: 1;
+        min-width: calc(50% - 12px);
+        text-align: center;
+      }
+      
+      .amenities-nav-main {
+        gap: 10px;
+      }
+      
+      .amenity-item {
+        font-size: 1.1rem;
+      }
+      
+      .nav-toggle {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .burger-icon {
+        width: 20px;
+        height: 16px;
+      }
+    }
+
     @media (max-width: 480px) {
+      .nav-links.show {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      
+      .nav-links a {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        min-width: calc(50% - 10px);
+      }
+      
+      .nav-logo span {
+        font-size: 1.1rem;
+      }
+      
+      .nav-logo img {
+        height: 35px;
+      }
+      
+      .amenities-nav-main {
+        gap: 8px;
+      }
+      
       header h1 {
         font-size: 1.8rem;
       }
@@ -1086,356 +1502,633 @@
       }
     }
 
-    /* Gold icons for social media */
-    .icon-gold {
-      filter: invert(54%) sepia(92%) saturate(749%) hue-rotate(1deg) brightness(102%) contrast(101%);
-      transition: transform 0.3s ease, filter 0.3s ease;
+    /* EFFET DE FERMETURE */
+    .nav-links.closing {
+      animation: slideUp 0.3s ease forwards;
     }
 
-    .icon-gold:hover {
-      transform: scale(1.2);
-      filter: invert(57%) sepia(96%) saturate(800%) hue-rotate(1deg) brightness(105%) contrast(105%);
+    @keyframes slideUp {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+    }
+
+    /* ========== STYLES POUR LE POPUP SUGGESTION ========== */
+    .suggestion-image {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px 12px 0 0;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .suggestion-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .suggestion-content {
+      padding: 0 5px;
+    }
+
+    #suggestion-popup .card {
+      background: white;
+      border-radius: 20px;
+      max-width: 550px;
+      width: 90%;
+      text-align: center;
+      padding: 25px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      color: #222;
+      animation: fadeIn 0.5s ease forwards;
+      border: 2px solid var(--gold);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    /* Effets hover pour les liens des fêtes */
+    .fete-link div:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+      border-color: var(--gold) !important;
+      background: rgba(255, 255, 255, 1) !important;
+    }
+
+    /* Adaptation pour le mode sombre */
+    body.dark #suggestion-popup .card {
+      background: #1a1a1a;
+      color: #f5f5f5;
+    }
+
+    body.dark #suggestion-popup .suggestion-content {
+      color: #f5f5f5;
+    }
+
+    body.dark .hours-banner {
+      background: linear-gradient(135deg, var(--gold), #b8860b) !important;
+      color: #fff !important;
+    }
+
+    body.dark .fetes-section {
+      background: rgba(212, 175, 55, 0.15) !important;
+    }
+
+    body.dark .fetes-section div div {
+      background: rgba(255,255,255,0.1) !important;
+      color: #f5f5f5 !important;
+    }
+
+    body.dark .fete-link div:hover {
+      background: rgba(255,255,255,0.2) !important;
+    }
+
+    /* Responsive popup */
+    @media (max-width: 768px) {
+      #suggestion-popup .card {
+        max-width: 90%;
+        padding: 20px 15px;
+      }
+      
+      .fetes-section div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+      }
     }
   </style>
-</head>
+<link href="index.html" hreflang="fr" rel="alternate"/><link href="index-en.html" hreflang="en" rel="alternate"/><link href="index-zh.html" hreflang="zh-CN" rel="alternate"/></head>
 <body>
-  <!-- ========== HEADER ========== -->
-  <header data-aos="fade-down" role="banner">
-    <img src="images/logo_vaudree2.png" alt="Le Vaudrée 2 Logo" class="logo" loading="eager">
-    <h1>Le Vaudrée 2 – Saint-Gilles</h1>
-    <p>Since 1990, our iconic brasserie-restaurant in the heart of Liège welcomes you in a friendly and gourmet atmosphere. Discover authentic cuisine and craft beers in a warm setting.</p>
-  </header>
-
-  <!-- ========== NAVIGATION ========== -->
-  <nav data-aos="fade-down" aria-label="Main navigation">
-    <button class="nav-toggle" aria-label="Mobile menu">☰</button>
-    <div class="nav-links">
-      <a href="menu.html">Menu</a>
-      <a href="#reservation">Reservation</a>
-      <a href="#commande">Quick Order</a>
-      <a href="groupe.html">Groups & Events</a>
-      <a href="beer-shop.html">Beer Shop</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
-      
-      <!-- Language selector -->
-      <select id="lang-switch" aria-label="Change language" style="
-        margin-top: 10px;
-        padding: 10px;
-        border-radius: 8px;
-        border: 2px solid #fff;
-        font-weight: 600;
-        background: rgba(255,255,255,0.9);
-        color: #222;
-        cursor: pointer;">
-        <option value="fr">🇫🇷 Français</option>
-        <option value="en" selected>🇬🇧 English</option>
-        <option value="zh">🇨🇳 中文</option>
-      </select>
-    </div>
-  </nav>
-
-  <main>
-    <!-- ========== HERO SECTION ========== -->
-    <section class="hero-section" data-aos="zoom-in">
-      <div class="hero-content">
-        <h2>An Authentic Culinary Experience in Liège</h2>
-        <p>Discover our homemade specialties prepared with fresh local products</p>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🍽️</div>
-            <h3>Traditional Cuisine</h3>
-            <p>Authentic Belgian dishes revisited with passion</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🍻</div>
-            <h3>Craft Beers</h3>
-            <p>Wide selection of local and specialty beers</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">⏱️</div>
-            <h3>Quick Service</h3>
-            <p>Online ordering for pickup without waiting</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">🎉</div>
-            <h3>Events</h3>
-            <p>Organization of parties and private events</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== RESERVATION ========== -->
-    <section id="reservation" data-aos="fade-up" aria-labelledby="res-title">
-      <h2 id="res-title">Reservation</h2>
-      <form action="https://formspree.io/f/xnngbpgd" method="POST" class="contact-form" id="reservationForm" aria-label="Reservation form">
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" required aria-required="true">
-        </div>
-        
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required aria-required="true">
-        </div>
-        
-        <div class="form-group">
-          <label for="phone">Phone</label>
-          <input type="tel" id="phone" name="phone" placeholder="04XX XX XX XX" required>
-        </div>
-        
-        <div class="form-group">
-          <label for="date">Reservation Date</label>
-          <input type="date" id="date" name="date" required aria-required="true" min="">
-        </div>
-        
-        <div class="form-group">
-          <label for="time">Time</label>
-          <input type="time" id="time" name="time" required aria-required="true" min="12:00" max="23:00">
-        </div>
-        
-        <div class="form-group">
-          <label for="people">Number of People</label>
-          <input type="number" id="people" name="people" placeholder="2" min="1" max="20" required aria-required="true">
-        </div>
-        
-        <div class="form-group">
-          <label for="message">Special Message (optional)</label>
-          <textarea id="message" name="message" placeholder="Allergies, birthday, etc." rows="3"></textarea>
-        </div>
-        
-        <button type="submit">Book Now</button>
-        <div id="reservationMessage" aria-live="polite" style="display:none; margin-top:15px; padding:12px; border-radius:10px; background:#e8f5e8; color:#2d5016; text-align:center;"></div>
-      </form>
-    </section>
-
-    <!-- ========== QUICK ORDER ========== -->
-    <section id="commande" data-aos="fade-up" aria-labelledby="cmd-title">
-      <h2 id="cmd-title">Quick Order</h2>
-      <p>Order in advance and pick up your meal during your break – save time while enjoying our delicious dishes prepared with fresh ingredients!</p>
-      <form action="https://formspree.io/f/xdkwlewd" method="POST" class="contact-form" id="commandeForm" aria-label="Quick order form">
-        <div class="form-group">
-          <label for="cmd-name">Name</label>
-          <input type="text" id="cmd-name" name="name" placeholder="Your name" required>
-        </div>
-        
-        <div class="form-group">
-          <label for="cmd-email">Email</label>
-          <input type="email" id="cmd-email" name="email" placeholder="your@email.com" required>
-        </div>
-        
-        <div class="form-group">
-          <label for="cmd-phone">Mobile Number</label>
-          <input type="tel" id="cmd-phone" name="phone" placeholder="04XXXXXXXX" required pattern="[0-9]{10}" title="10 digits without spaces">
-        </div>
-        
-        <div class="form-group">
-          <label for="cmd-order">Your Order</label>
-          <textarea id="cmd-order" name="commande" placeholder="Describe your order in detail..." required rows="4"></textarea>
-        </div>
-        
-        <div class="form-group">
-          <label for="pickup-time">Preferred Pickup Time</label>
-          <input type="time" id="pickup-time" name="pickup_time" required min="12:00" max="23:00">
-        </div>
-        
-        <button type="submit">Send My Order</button>
-        <div id="formMessage" style="display:none; margin-top:15px; padding:12px; border-radius:10px; text-align:center;"></div>
-      </form>
-    </section>
-
-    <!-- ========== GALLERY ========== -->
-    <section id="gallery" data-aos="fade-up" aria-labelledby="gal-title">
-      <h2 id="gal-title">Gallery</h2>
-      <p style="text-align:center; margin-bottom:30px; color:var(--muted);">Discover the warm atmosphere of our establishment and our signature dishes</p>
-      <div class="gallery" role="list">
-        <div class="gallery-item">
-          <img src="images/photo1.jpg" alt="Interior of Le Vaudrée 2 restaurant" loading="lazy" data-src="images/photo1.jpg">
-          <div class="gallery-caption">Our main dining room</div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/photo2.jpg" alt="Our signature dishes" loading="lazy" data-src="images/photo2.jpg">
-          <div class="gallery-caption">Daily specials</div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/photo3.jpeg" alt="Selection of specialty beers" loading="lazy" data-src="images/photo3.jpeg">
-          <div class="gallery-caption">Beer selection</div>
-        </div>
-        <div class="gallery-item">
-          <img src="images/photo4.jpg" alt="Homemade gourmet coffee" loading="lazy" data-src="images/photo4.jpg">
-          <div class="gallery-caption">Homemade desserts</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== GOOGLE REVIEWS ========== -->
-    <section id="avis-google" class="avis-google" data-aos="fade-up">
-      <h2>Leave us a review on Google</h2>
-      <div class="separator"></div>
-      <p>
-        Your opinion matters greatly to help us improve our services<br>
+<!-- ========== HEADER ========== -->
+<!-- ========== HEADER ========== -->
+<header data-aos="fade-down" role="banner">
+<img alt="Le Vaudrée 2 logo" class="logo" loading="eager" src="images/logo_vaudree2.png"/>
+<p style="color:#d4af37;font-weight:600;letter-spacing:2px;font-size:0.9rem;">
+    BRASSERIE · RESTAURANT · BELGIAN BEERS
+  </p>
+<h1>Le Vaudrée 2</h1>
+<h2 style="color:#fff;font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:15px;">
+    The passion for taste, the pleasure of sharing
+  </h2>
+<p>
+    Your friendly brasserie in the heart of Liège: hearty cooking, a fine selection of Belgian beers and moments to share with family, friends or colleagues.
+  </p>
+<div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px;">
+<a href="menu.html" style="display:inline-block;background:#d4af37;color:#171717;padding:14px 24px;border-radius:8px;font-weight:600;">
+      DISCOVER THE MENU
+    </a>
+<a href="#reservation" style="display:inline-block;background:#b22222;color:#fff;padding:14px 24px;border-radius:8px;font-weight:600;">
+      BOOK A TABLE
+    </a>
+</div>
+<p style="margin-top:22px;font-size:0.95rem;">
+    📍 Rue Saint-Gilles 149 · 4000 Liège
+  </p>
+<p style="margin-top:10px;">
+<a href="https://fhr.favv-afsca.be/fr/operator/98a51a13-004c-4f55-aa71-31410316f98a" rel="noopener" style="display:inline-block;padding:7px 16px;border:1px solid #6b5a2a;border-radius:999px;background:rgba(0,0,0,.35);color:#f0d18b;font-size:0.85rem;text-decoration:none;" target="_blank">
+      🍴 AFSCA (FASFC) inspection: <strong>Very good</strong> · see the result
+    </a>
+</p>
+</header>
+<!-- ========== NAVIGATION BURGER HORIZONTALE ========== -->
+<nav aria-label="Main navigation" data-aos="fade-down">
+<!-- LOGO -->
+<div class="nav-logo">
+<img alt="Vaudrée 2 logo" height="40" src="images/logo_vaudree2.png"/>
+<span>Vaudrée 2</span>
+</div>
+<!-- MENU DESKTOP (caché sur mobile) -->
+<div class="nav-links" id="mainNav">
+<a href="accueil-qr.html">Menu</a>
+<a href="#reservation">Reservation</a>
+<a href="commande-table-vaudree2.html">Pre-order</a>
+<a href="livraison.html">Delivery / Takeaway</a>
+<a href="groupe.html">Groups</a>
+<a href="evenement.html">Events</a>
+<a href="beer-shop.html">Beer Shop</a>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSc-kEHbXZboc2y2OqcDSwUFfnuhkFhrWKdjoYBxpM8kRUB2nA/viewform" rel="noopener noreferrer" target="_blank">The Vaudrée 2 Club</a>
+<a href="#contact">Contact</a>
+<!-- AMÉNITÉS DANS LE MENU BURGER -->
+<div class="amenities-nav">
+<div class="amenity-item">
+<span style="font-size: 1.1rem;">🌞</span>
+<span>Terrace</span>
+</div>
+<div class="amenity-item">
+<span style="font-size: 1.1rem;">📶</span>
+<span>WiFi</span>
+</div>
+</div>
+<!-- SELECTEUR DE LANGUE -->
+<select aria-label="Change language" id="lang-switch">
+<option value="fr">🇫🇷 Français</option>
+<option selected="selected" value="en">🇬🇧 English</option>
+<option value="zh">🇨🇳 中文</option>
+</select>
+</div>
+<!-- PARTIE DROITE : AMÉNITÉS + BURGER -->
+<div class="nav-actions">
+<!-- AMÉNITÉS VISIBLES SUR MOBILE ET DESKTOP -->
+<div class="amenities-nav-main">
+<div class="amenity-item" title="Terrace">
+<span style="font-size: 1.1rem;">🌞</span>
+<span class="amenity-text">Terrace</span>
+</div>
+<div class="amenity-item" title="Free WiFi">
+<span style="font-size: 1.1rem;">📶</span>
+<span class="amenity-text">WiFi</span>
+</div>
+</div>
+<!-- BOUTON BURGER -->
+<button aria-expanded="false" aria-label="Open/close menu" class="nav-toggle" id="navToggle">
+<div class="burger-icon">
+<span class="burger-line"></span>
+<span class="burger-line"></span>
+<span class="burger-line"></span>
+</div>
+</button>
+</div>
+</nav>
+<!-- OVERLAY POUR FERMER LE MENU -->
+<div class="nav-overlay" id="navOverlay"></div>
+<main>
+<!-- ========== SECTION HERO ========== -->
+<!-- ========== SECTION HERO ========== -->
+<section class="hero-section" data-aos="zoom-in">
+<div class="hero-content">
+<p style="color:#d4af37;font-weight:700;letter-spacing:2px;">
+      WELCOME, MAKE YOURSELF AT HOME
+    </p>
+<h2>The taste of good things, in the heart of Liège</h2>
+<p>
+      A friendly brasserie where hearty cooking, Belgian beers and the joy of sharing good moments come together. With family, friends or in a group, Le Vaudrée 2 welcomes you at Rue Saint-Gilles 149.
+    </p>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">🍽️</div>
+<h3>Generous cooking</h3>
+<p>
+          Hearty dishes, brasserie specialties and moments of pleasure around the table.
+        </p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🍺</div>
+<h3>A passion for Belgian beers</h3>
+<p>
+          A fine selection of special beers to discover on site and in our Beer Shop’E.
+        </p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🌿</div>
+<h3>A friendly setting</h3>
+<p>
+          Enjoy our dining room, our terrace and a warm welcome.
+        </p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🎉</div>
+<h3>Group meals</h3>
+<p>
+          Birthdays, meals with colleagues and events: share your important moments with us.
+        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- ========== CLUB VAUDRÉE 2 ========== -->
+<section aria-labelledby="club-title" data-aos="fade-up" id="club-vaudree" style="background:linear-gradient(135deg,#171717,#2d2d2d);
+                border:2px solid #d4af37;border-radius:20px;
+                padding:40px 24px;margin:40px 0;
+                text-align:center;color:#fff;">
+<p style="font-size:2rem;margin-bottom:8px;">🍻</p>
+<h2 id="club-title" style="color:#d4af37;margin-bottom:15px;">
+    THE VAUDRÉE 2 CLUB
+  </h2>
+<h3 style="color:#fff;margin-bottom:15px;">
+    Good times are meant to be shared!
+  </h3>
+<p style="max-width:650px;margin:0 auto 20px;">
+    Be among the first to hear about our evenings, novelties, special menus and exclusive offers from your brasserie in Liège.
+  </p>
+<p style="color:#f0d77a;margin-bottom:25px;">
+    Free sign-up · Unsubscribe at any time
+  </p>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSc-kEHbXZboc2y2OqcDSwUFfnuhkFhrWKdjoYBxpM8kRUB2nA/viewform" rel="noopener noreferrer" style="display:inline-block;background:#d4af37;
+            color:#171717;padding:14px 26px;
+            border-radius:8px;font-weight:600;" target="_blank">
+    JOIN THE CLUB
+  </a>
+</section>
+<!-- ========== FIN CLUB VAUDRÉE 2 ========== -->
+<!-- ========== RÉSERVATION ========== -->
+<section aria-labelledby="res-title" data-aos="fade-up" id="reservation">
+<h2 id="res-title">Reservation</h2>
+<form action="https://formspree.io/f/xnngbpgd" aria-label="Reservation form" class="contact-form" id="reservationForm" method="POST">
+<div class="form-group">
+<label for="name">Full name</label>
+<input aria-required="true" id="name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Email</label>
+<input aria-required="true" id="email" name="email" placeholder="your@email.com" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="phone">Phone</label>
+<input id="phone" name="phone" placeholder="04XX XX XX XX" required="" type="tel"/>
+</div>
+<div class="form-group">
+<label for="date">Reservation date</label>
+<input aria-required="true" id="date" min="" name="date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="time">Time</label>
+<input aria-required="true" id="time" max="23:00" min="12:00" name="time" required="" type="time"/>
+</div>
+<div class="form-group">
+<label for="people">Number of guests</label>
+<input aria-required="true" id="people" max="20" min="1" name="people" placeholder="2" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="message">Special message (optional)</label>
+<textarea id="message" name="message" placeholder="Allergies, birthday, etc." rows="3"></textarea>
+</div>
+<button type="submit">Book now</button>
+<div aria-live="polite" id="reservationMessage" style="display:none; margin-top:15px; padding:12px; border-radius:10px; background:#e8f5e8; color:#2d5016; text-align:center;"></div>
+</form>
+<div aria-live="polite" id="preCmd" style="display:none"></div>
+</section>
+<!-- ========== PRÉCOMMANDE EXPRESS ========== -->
+<section aria-labelledby="cmd-title" data-aos="fade-up" id="commande">
+<h2 id="cmd-title">Express pre-order</h2>
+<p class="pre-lead">Choose your dishes in advance: your table is ready when you arrive.</p>
+<div class="pre-grid">
+<div class="pre-card"><div aria-hidden="true" class="pre-ico">💼</div><h3>Lunch break</h3><p>Short on time? Back at the office on time.</p></div>
+<div class="pre-card"><div aria-hidden="true" class="pre-ico">🎭</div><h3>Before the show</h3><p>A stress-free dinner before the curtain rises.</p></div>
+<div class="pre-card"><div aria-hidden="true" class="pre-ico">⚡</div><h3>In just a few clicks</h3><p>Menu and suggestions built in, from your phone.</p></div>
+</div>
+<div class="pre-cta">
+<a class="pre-btn" href="commande-table-vaudree2.html">Pre-order</a>
+<span class="pre-note">For optimal service, pre-order before 11 am (lunch) or before 5 pm (dinner). After these times, your meal is ready 1 h to 1 h 15 after your pre-order.</span>
+</div>
+</section>
+<!-- ========== GALERIE AMÉLIORÉE ========== -->
+<section aria-labelledby="gal-title" data-aos="fade-up" id="gallery">
+<h2 id="gal-title">Gallery</h2>
+<p style="text-align:center; margin-bottom:30px; color:var(--muted);">Discover the warm atmosphere of our restaurant and our signature dishes</p>
+<div class="gallery" role="list">
+<!-- Photo 1 -->
+<div class="gallery-item">
+<img alt="Inside Le Vaudrée 2 restaurant" data-src="images/photo1.jpg" loading="lazy" src="images/photo1.jpg"/>
+<div class="gallery-caption">Our main dining room</div>
+</div>
+<!-- Photo 2 -->
+<div class="gallery-item">
+<img alt="Our signature dishes" data-src="images/photo2.jpg" loading="lazy" src="images/photo2.jpg"/>
+<div class="gallery-caption">Dishes of the day</div>
+</div>
+<!-- Vidéo 1 - ESPACE RÉSERVÉ -->
+<div class="gallery-item video">
+<video controls="" playsinline="" preload="metadata" style="width:100%;height:100%;">
+<source src="videos/ambiance-restaurant.mp4" type="video/mp4"/>
+<source src="videos/ambiance-restaurant.webm" type="video/webm"/>
+    Your browser does not support video playback.
+  </video>
+<div class="play-icon">▶</div>
+<div class="gallery-caption">Restaurant atmosphere</div>
+</div>
+<!-- Photo 3 -->
+<div class="gallery-item">
+<img alt="Selection of special beers" data-src="images/photo3.jpeg" loading="lazy" src="images/photo3.jpeg"/>
+<div class="gallery-caption">Beer selection</div>
+</div>
+<!-- Photo 4 -->
+<div class="gallery-item">
+<img alt="Homemade gourmet coffee" data-src="images/photo4.jpg" loading="lazy" src="images/photo4.jpg"/>
+<div class="gallery-caption">Homemade desserts</div>
+</div>
+<!-- Vidéo 2 - ESPACE RÉSERVÉ -->
+<div class="gallery-item video">
+<video controls="" playsinline="" poster="images/video-poster2.jpg" preload="metadata" style="width:100%;height:100%;object-fit:cover;">
+<source src="videos/preparation-plats.mp4" type="video/mp4"/>
+    Your browser does not support video playback.
+  </video>
+</div>
+<!-- ESPACES POUR PHOTOS SUPPLÉMENTAIRES -->
+<div class="gallery-item">
+<img alt="Restaurant terrace" data-src="images/photo5.jpg" loading="lazy" src="images/photo5.jpg"/>
+<div class="gallery-caption">Our terrace</div>
+</div>
+<div class="gallery-item">
+<img alt="House specialties" data-src="images/photo6.jpg" loading="lazy" src="images/photo6.jpg"/>
+<div class="gallery-caption">House specialties</div>
+</div>
+</div>
+</section>
+<!-- ========== AVIS GOOGLE ========== -->
+<section class="avis-google" data-aos="fade-up" id="avis-google">
+<h2>Leave us a review on Google</h2>
+<div class="separator"></div>
+<p>
+        Your feedback means a lot and helps us improve our service<br/>
         Scan the QR code below or click the button to leave us a review.
       </p>
-      <div class="qr-wrapper">
-        <div class="qr-glow"></div>
-        <div class="qr-container">
-          <img src="images/QR_avis_vaudree2.png"
-               alt="QR code for Google reviews Le Vaudrée 2 Saint-Gilles"
-               class="qr-image">
-        </div>
-      </div>
-      <a href="https://g.page/r/Cfa4X8p25OfWEAE/review" target="_blank" rel="noopener" class="avis-btn">
+<div class="qr-wrapper">
+<div class="qr-glow"></div>
+<div class="qr-container">
+<img alt="QR code for Google reviews of Le Vaudrée 2 Saint-Gilles" class="qr-image" src="images/QR_avis_vaudree2.png"/>
+</div>
+</div>
+<a class="avis-btn" href="https://g.page/r/Cfa4X8p25OfWEAE/review" rel="noopener" target="_blank">
         Leave a review now
       </a>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" data-aos="fade-up" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div style="text-align:center; margin-bottom:40px;">
-        <p style="font-size:1.1rem; line-height:1.8; margin-bottom:20px;">
-          <strong>Le Vaudrée 2</strong><br>
+</section>
+<!-- ========== CONTACT ========== -->
+<section aria-labelledby="contact-title" data-aos="fade-up" id="contact">
+<h2 id="contact-title">Contact</h2>
+<div style="text-align:center; margin-bottom:40px;">
+<p style="font-size:1.1rem; line-height:1.8; margin-bottom:20px;">
+<strong>Le Vaudrée 2</strong><br/>
           Rue Saint-Gilles 149, 4000 Liège
         </p>
-        <p style="margin-bottom:15px;">
-          <a href="tel:+3242231880" style="font-size:1.2rem; font-weight:600;">+32 4 223 18 80</a>
-        </p>
-        <p>
-          <a href="mailto:vaudree2rs@gmail.com" style="font-size:1.1rem;">vaudree2rs@gmail.com</a>
-        </p>
-      </div>
-      <div id="map" aria-label="Google Maps showing the location of Le Vaudrée 2 restaurant"></div>
-    </section>
-
-    <!-- ========== AWARDS ========== -->
-    <section id="recompenses" data-aos="fade-up" style="text-align:center">
-      <h2>Recommended by</h2>
-      <p style="margin-bottom:30px;">We are proud to be recognized by these reputable guides and platforms:</p>
-      <div class="badges">
-        <a href="https://www.petitfute.com/v68444-liege-4000/c1165-restaurants/c1031-cuisines-du-monde/c1030-cuisine-d-europe/c71-restaurant-belge/c1362-cuisine-a-la-biere/1394535-le-vaudree-ii.html" target="_blank" rel="noopener" class="badge">
-          <img src="images/petitfute.png" alt="Petit Futé - Recommended establishment" width="160" loading="lazy" style="border-radius:8px">
-        </a>
-        <a href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" target="_blank" rel="noopener" class="badge">
-          <img src="images/tripadvisor.png" alt="TripAdvisor - Certificate of Excellence" width="160" loading="lazy" style="border-radius:8px">
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- ========== FLOATING ACTIONS ========== -->
-  <div class="float-actions" aria-hidden="false">
-    <a class="float-call" href="tel:+3242231880" title="Call Le Vaudrée 2" aria-label="Call the restaurant">
-      <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Phone" style="width:24px;height:24px;">
-    </a>
-
-    <a class="float-res" href="#reservation" title="Book a table" aria-label="Book a table">
-      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" alt="Calendar" style="width:24px;height:24px;">
-    </a>
-
-    <button class="float-theme" id="themeToggleBtn" aria-label="Toggle light/dark theme">
-      <img src="https://cdn-icons-png.flaticon.com/512/1164/1164954.png" alt="Moon/Sun" style="width:24px;height:24px;">
-    </button>
-
-    <a class="float-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Scroll to top" aria-label="Scroll to top of page">
-      <img src="https://cdn-icons-png.flaticon.com/512/892/892692.png" alt="Up arrow" style="width:24px;height:24px;">
-    </a>
-  </div>
-
-  <!-- ========== THEME BUTTON ========== -->
-  <button class="theme-toggle" id="themeToggle" title="Toggle dark mode" aria-pressed="false" aria-label="Toggle dark mode">
-    <img id="themeIcon" src="https://cdn-icons-png.flaticon.com/512/1164/1164954.png" alt="Theme icon" loading="lazy">
-  </button>
-
-  <!-- ========== SOUND BUTTON ========== -->
-  <audio id="musique" loop muted>
-    <source src="audio/audiomusique.mp3" type="audio/mpeg">
-  </audio>
-
-  <button id="son" aria-label="Enable/disable background music">
+<p style="margin-bottom:15px;">
+<a href="tel:+3242231880" style="font-size:1.2rem; font-weight:600;">+32 4 223 18 80</a>
+</p>
+<p>
+<a href="mailto:vaudree2rs@gmail.com" style="font-size:1.1rem;">vaudree2rs@gmail.com</a>
+</p>
+</div>
+<div aria-label="Google Maps showing the location of Le Vaudrée 2 restaurant" class="map-loading" id="map">
+<div style="text-align:center; padding:20px;">
+<div style="font-size:3rem; margin-bottom:15px;">📍</div>
+<h3 style="color:var(--brand); margin-bottom:10px;">Le Vaudrée 2</h3>
+<p>Rue Saint-Gilles 149, 4000 Liège</p>
+<button id="loadMapBtn" style="
+            margin-top:15px;
+            padding:10px 20px;
+            background:var(--brand);
+            color:white;
+            border:none;
+            border-radius:var(--radius);
+            cursor:pointer;
+            font-weight:600;
+          ">
+            Load the map
+          </button>
+</div>
+</div>
+</section>
+<!-- ========== RECOMPENSES ========== -->
+<section data-aos="fade-up" id="recompenses" style="text-align:center">
+<h2>Recommended by</h2>
+<p style="margin-bottom:30px;">We are proud to be recognised by these well-known guides and platforms:</p>
+<div class="badges">
+<a class="badge" href="https://www.petitfute.com/v68444-liege-4000/c1165-restaurants/c1031-cuisines-du-monde/c1030-cuisine-d-europe/c71-restaurant-belge/c1362-cuisine-a-la-biere/1394535-le-vaudree-ii.html" rel="noopener" target="_blank">
+<img alt="Petit Futé – Recommended venue" loading="lazy" src="images/petitfute.png" style="border-radius:8px" width="160"/>
+</a>
+<a class="badge" href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" rel="noopener" target="_blank">
+<img alt="TripAdvisor – Certificate of Excellence" loading="lazy" src="images/tripadvisor.png" style="border-radius:8px" width="160"/>
+</a>
+</div>
+</section>
+</main>
+<!-- ========== ACTIONS FLOTTANTES ========== -->
+<div aria-hidden="false" class="float-actions">
+<a aria-label="Call the restaurant" class="float-call" href="tel:+3242231880" title="Call Le Vaudrée 2">
+<img alt="Phone" src="https://cdn-icons-png.flaticon.com/512/597/597177.png" style="width:24px;height:24px;"/>
+</a>
+<a aria-label="Book a table" class="float-res" href="#reservation" title="Book a table">
+<img alt="Calendar" src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png" style="width:24px;height:24px;"/>
+</a>
+<button aria-label="Toggle light/dark theme" class="float-theme" id="themeToggleBtn">
+<img alt="Moon/Sun" src="https://cdn-icons-png.flaticon.com/512/1164/1164954.png" style="width:24px;height:24px;"/>
+</button>
+<a aria-label="Back to top" class="float-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" title="Back to top">
+<img alt="Up arrow" src="https://cdn-icons-png.flaticon.com/512/892/892692.png" style="width:24px;height:24px;"/>
+</a>
+</div>
+<!-- ========== BOUTON THÈME ========== -->
+<button aria-label="Toggle dark mode" aria-pressed="false" class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+<img alt="Theme icon" id="themeIcon" loading="lazy" src="https://cdn-icons-png.flaticon.com/512/1164/1164954.png"/>
+</button>
+<!-- ========== BOUTON SON ========== -->
+<audio id="musique" loop="" muted="">
+<source src="audio/audiomusique.mp3" type="audio/mpeg"/>
+</audio>
+<button aria-label="Turn background music on/off" id="son">
     🔇
   </button>
-
-  <!-- ========== SUGGESTION POPUP ========== -->
-  <div id="suggestion-popup" aria-hidden="true" aria-modal="true" role="dialog">
-    <div class="card" role="document">
-      <button class="close" id="close-popup" aria-label="Close suggestion window">&times;</button>
-      <h2 id="popup-title" style="font-size:1.8rem; margin-bottom:20px;"></h2>
-      <p id="popup-text" style="font-size:1.1rem; line-height:1.6; margin-bottom:30px;"></p>
-      <a href="#commande" class="avis-btn" style="display:inline-block; text-decoration:none;">Order Now</a>
-    </div>
-  </div>
-
-  <!-- ========== FOOTER ========== -->
-  <footer>
-    <div class="footer-container">
-      <div class="footer-section">
-        <h3>Le Vaudrée 2</h3>
-        <p>Rue Saint-Gilles 149<br>4000 Liège – Belgium</p>
-        <p><strong>Phone:</strong> <a href="tel:+3242231880">+32 4 223 18 80</a></p>
-        <p><strong>Email:</strong> <a href="mailto:vaudree2rs@gmail.com">vaudree2rs@gmail.com</a></p>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Opening Hours</h3>
-        <p><strong>Monday - Sunday</strong><br>12:00 PM – 12:00 AM</p>
-        <p><em>Kitchen open until 11:00 PM</em></p>
-        <p>Closed on public holidays</p>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Payment Methods</h3>
-        <p>Credit cards: VISA, Mastercard, American Express</p>
-        <p>Meal vouchers: Monizze, Edenred, Sodexo</p>
-        <p>Cash</p>
-      </div>
-      
-      <div class="footer-section">
-        <h3>Follow Us</h3>
-        <div class="social-links">
-          <a href="https://www.facebook.com/LeVaudree2" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" width="20" class="icon-gold">
-          </a>
-          <a href="https://www.instagram.com/levaudree2" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" width="20" class="icon-gold">
-          </a>
-          <a href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" target="_blank" rel="noopener" class="social-icon" aria-label="TripAdvisor">
-            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tripadvisor.svg" alt="TripAdvisor" width="20" class="icon-gold">
-          </a>
-        </div>
-        
-        <h3 style="margin-top:25px;">Recommended by</h3>
-        <div style="display:flex; gap:15px; margin-top:10px; flex-wrap:wrap;">
-          <a href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" target="_blank" rel="noopener">
-            <img src="images/tripadvisor.png" alt="TripAdvisor" width="90" style="border-radius:8px">
-          </a>
-          <a href="https://www.petitfute.com" target="_blank" rel="noopener">
-            <img src="images/petitfute.png" alt="Petit Futé" width="90" style="border-radius:8px">
-          </a>
-        </div>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <p>&copy; 2025 Le Vaudrée 2 – All rights reserved | Created with passion in Liège</p>
-      <p style="margin-top:8px; font-size:0.8rem;">
-        <a href="politique.html" style="color:#ccc; margin:0 10px;">Privacy Policy</a>
-        <a href="mentions.html" style="color:#ccc; margin:0 10px;">Legal Notice</a>
+<!-- ========== POPUP SUGGESTION AVEC MENUS FÊTES ========== -->
+<div aria-hidden="true" aria-modal="true" id="suggestion-popup" role="dialog">
+<div class="card" role="document">
+<button aria-label="Close the suggestion window" class="close" id="close-popup">×</button>
+<!-- PHOTO DE SUGGESTION EN HAUT -->
+<div class="suggestion-image">
+<img alt="Vaudrée 2 specialty" loading="lazy" src="images/suggestion-photo.jpg"/>
+</div>
+<!-- SUGGESTION DU CHEF MODIFIÉE -->
+<div class="suggestion-content">
+<h2 id="popup-title" style="font-size:1.8rem; margin-bottom:15px; color:var(--gold);">Chef's Suggestion</h2>
+<p id="popup-text" style="font-size:1.1rem; line-height:1.6; margin-bottom:20px; color:var(--fg);">
+        Discover our top-quality meats, served on a hot stone or grilled, accompanied by the sublime Chimay Blue on tap. An authentic taste experience!
       </p>
-    </div>
-  </footer>
-
-  <!-- ========== SCRIPTS ========== -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-  <!-- Schema.org markup -->
-  <script type="application/ld+json">
+</div>
+<!-- SECTION MENUS DES FÊTES - LIENS MODIFIÉS -->
+<div class="fetes-section" style="margin: 20px 0; padding: 20px; background: rgba(212, 175, 55, 0.1); border-radius: 12px; border: 2px dashed var(--gold);">
+<h3 style="color: var(--gold); text-align: center; margin-bottom: 20px; font-size: 1.4rem;">
+        🎉 Festive Menus
+      </h3>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+<!-- Réveillon -->
+<a class="fete-link" href="menus/menu-reveillon.html" onclick="fermerPopup()" style="text-decoration: none;">
+<div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px; transition: all 0.3s ease; border: 2px solid transparent;">
+<div style="font-size: 2rem; margin-bottom: 8px;">🌟</div>
+<div style="font-weight: 600; font-size: 0.95rem; color: #222;">New Year's Eve</div>
+<div style="font-size: 0.8rem; color: #666; margin-top: 5px;">Dec 24/31</div>
+</div>
+</a>
+<!-- Nouvel An -->
+<a class="fete-link" href="menus/menu-nouvel-an.html" onclick="fermerPopup()" style="text-decoration: none;">
+<div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px; transition: all 0.3s ease; border: 2px solid transparent;">
+<div style="font-size: 2rem; margin-bottom: 8px;">🎇</div>
+<div style="font-weight: 600; font-size: 0.95rem; color: #222;">New Year</div>
+<div style="font-size: 0.8rem; color: #666; margin-top: 5px;">Jan 1</div>
+</div>
+</a>
+<!-- Saint-Valentin -->
+<a class="fete-link" href="menus/menu-saint-valentin.html" onclick="fermerPopup()" style="text-decoration: none;">
+<div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px; transition: all 0.3s ease; border: 2px solid transparent;">
+<div style="font-size: 2rem; margin-bottom: 8px;">💝</div>
+<div style="font-weight: 600; font-size: 0.95rem; color: #222;">Valentine's Day</div>
+<div style="font-size: 0.8rem; color: #666; margin-top: 5px;">Feb 14</div>
+</div>
+</a>
+<!-- Autres fêtes -->
+<a class="fete-link" href="#reservation" onclick="fermerPopup()" style="text-decoration: none;">
+<div style="text-align: center; padding: 15px; background: rgba(255,255,255,0.9); border-radius: 10px; transition: all 0.3s ease; border: 2px solid transparent;">
+<div style="font-size: 2rem; margin-bottom: 8px;">🎊</div>
+<div style="font-weight: 600; font-size: 0.95rem; color: #222;">Other Celebrations</div>
+<div style="font-size: 0.8rem; color: #666; margin-top: 5px;">Tailor-made</div>
+</div>
+</a>
+</div>
+<p style="text-align: center; font-size: 0.9rem; margin: 0; color: #666;">
+        Special menus – Reservation required
+      </p>
+</div>
+<!-- ENCADREMENT DORÉ AVEC HORAIRES MODIFIÉS -->
+<div class="hours-banner" style="
+      background: linear-gradient(135deg, var(--gold), #ffd700);
+      color: #222;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      border: 2px solid var(--gold);
+    ">
+<p style="font-size:1rem; font-weight:600; margin:0; line-height: 1.4;">
+        🕒 Kitchen open until 11 pm (Tue–Thu) • midnight (Fri–Sat)<br/>
+<span style="font-size: 0.9rem;">📅 Closed Sunday and Monday</span>
+</p>
+</div>
+<!-- BOUTONS D'ACTION -->
+<div style="display: flex; gap: 10px; margin-top: 20px;">
+<a class="avis-btn" href="commande-table-vaudree2.html" onclick="fermerPopup()" style="flex: 1; display: inline-block; text-decoration: none; text-align: center; padding: 12px;">
+        Pre-order
+      </a>
+<a href="#reservation" onclick="fermerPopup()" onmouseout="this.style.background='transparent'; this.style.color='var(--gold)';" onmouseover="this.style.background='var(--gold)'; this.style.color='#222';" style="
+        flex: 1;
+        display: inline-block;
+        background: transparent;
+        color: var(--gold);
+        border: 2px solid var(--gold);
+        padding: 12px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+      ">
+        Book a table
+      </a>
+</div>
+</div>
+</div>
+<!-- ========== FOOTER ========== -->
+<footer>
+<div class="footer-container">
+<div class="footer-section">
+<h3>Le Vaudrée 2</h3>
+<p>Rue Saint-Gilles 149<br/>4000 Liège – Belgium</p>
+<p><strong>Phone:</strong> <a href="tel:+3242231880">+32 4 223 18 80</a></p>
+<p><strong>Email:</strong> <a href="mailto:vaudree2rs@gmail.com">vaudree2rs@gmail.com</a></p>
+</div>
+<div class="footer-section">
+<h3>Opening hours</h3>
+<div style="margin-bottom: 15px;">
+<p><strong>Tuesday to Thursday</strong></p>
+<p>11:30 am – 2:45 pm | 5:30 pm – 11:00 pm</p>
+<p><strong>Friday &amp; Saturday</strong></p>
+<p>11:30 am – 3:00 pm | 5:00 pm – midnight</p>
+<p><strong>Sunday &amp; Monday</strong></p>
+<p style="color: #ff6b6b;">● Closed all day</p>
+</div>
+<p style="background: rgba(212, 175, 55, 0.15); padding: 10px; border-radius: 5px; font-size: 0.9rem;">
+    🎊 <strong>Public holidays:</strong> Open (unless they fall on a Sunday or Monday)
+  </p>
+</div>
+<div class="footer-section">
+<h3>Payment methods</h3>
+<p>Credit cards: VISA, Mastercard, American Express</p>
+<p>Meal vouchers: Monizze, Edenred, Sodexo</p>
+<p>Cash</p>
+</div>
+<div class="footer-section">
+<h3>Follow us</h3>
+<div class="social-links">
+<a aria-label="Facebook" class="social-icon" href="https://www.facebook.com/LeVaudree2" rel="noopener" target="_blank">
+<img alt="Facebook" class="icon-gold" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" width="20"/>
+</a>
+<a aria-label="Instagram" class="social-icon" href="https://www.instagram.com/levaudree2" rel="noopener" target="_blank">
+<img alt="Instagram" class="icon-gold" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" width="20"/>
+</a>
+<a aria-label="TripAdvisor" class="social-icon" href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" rel="noopener" target="_blank">
+<img alt="TripAdvisor" class="icon-gold" src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tripadvisor.svg" width="20"/>
+</a>
+</div>
+<h3 style="margin-top:25px;">Recommended by</h3>
+<div style="display:flex; gap:15px; margin-top:10px; flex-wrap:wrap;">
+<a href="https://www.tripadvisor.fr/Restaurant_Review-g188655-d5449381-Reviews-Vaudree_II-Liege_Liege_Province_The_Ardennes_Wallonia.html" rel="noopener" target="_blank">
+<img alt="TripAdvisor" src="images/tripadvisor.png" style="border-radius:8px" width="90"/>
+</a>
+<a href="https://www.petitfute.com" rel="noopener" target="_blank">
+<img alt="Petit Futé" src="images/petitfute.png" style="border-radius:8px" width="90"/>
+</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Le Vaudrée 2 – All rights reserved | Made with passion in Liège</p>
+<p style="margin-top:8px; font-size:0.8rem;">
+<a href="politique.html" style="color:#ccc; margin:0 10px;">Privacy policy</a>
+<a href="mentions.html" style="color:#ccc; margin:0 10px;">Legal notice</a>
+</p>
+</div>
+</footer>
+<!-- ========== SCRIPTS ========== -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Schema.org markup -->
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Le Vaudrée 2 – Saint-Gilles",
     "image": "https://www.levaudree2.be/images/logo_vaudree2.png",
-    "description": "Brasserie-restaurant in Liège offering authentic Belgian cuisine since 1990",
+    "description": "Brasserie-restaurant in Liège serving authentic Belgian cuisine since 1990",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rue Saint-Gilles 149",
@@ -1456,9 +2149,8 @@
     "acceptsReservations": "True"
   }
   </script>
-
-  <script>
-    // AOS Initialization
+<script>
+    // Initialisation AOS
     document.addEventListener('DOMContentLoaded', function(){
       if (window.AOS) {
         AOS.init({ 
@@ -1468,76 +2160,124 @@
         });
       }
       
-      // Initialize other features
+      // Initialisation des autres fonctionnalités
       initApp();
     });
 
     function initApp() {
-      // ========== THEME MANAGEMENT ==========
+      // ========== GESTION DU MENU BURGER HORIZONTAL ==========
+      const navToggle = document.getElementById('navToggle');
+      const mainNav = document.getElementById('mainNav');
+      const navOverlay = document.getElementById('navOverlay');
       const body = document.body;
-      const btn = document.getElementById('themeToggle');
-      const icon = document.getElementById('themeIcon');
+      
+      function toggleMenu() {
+        const isOpening = !mainNav.classList.contains('show');
+        
+        if (isOpening) {
+          // Ouvrir le menu
+          mainNav.classList.remove('closing');
+          mainNav.classList.add('show');
+          navToggle.classList.add('active');
+          navOverlay.classList.add('show');
+          navToggle.setAttribute('aria-expanded', 'true');
+          body.style.overflow = 'hidden';
+        } else {
+          // Fermer le menu
+          mainNav.classList.add('closing');
+          navToggle.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+          body.style.overflow = '';
+          
+          setTimeout(() => {
+            mainNav.classList.remove('show', 'closing');
+            navOverlay.classList.remove('show');
+          }, 300);
+        }
+      }
+      
+      if (navToggle) {
+        navToggle.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleMenu();
+        });
+      }
+      
+      if (navOverlay) {
+        navOverlay.addEventListener('click', function() {
+          if (mainNav.classList.contains('show')) {
+            toggleMenu();
+          }
+        });
+      }
+      
+      if (mainNav) {
+        mainNav.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth < 1101) {
+              toggleMenu();
+            }
+          });
+        });
+      }
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mainNav && mainNav.classList.contains('show')) {
+          toggleMenu();
+        }
+      });
+      
+      function handleResize() {
+        if (window.innerWidth >= 1101) {
+          if (mainNav) mainNav.classList.remove('show', 'closing');
+          if (navToggle) navToggle.classList.remove('active');
+          if (navOverlay) navOverlay.classList.remove('show');
+          if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+          body.style.overflow = '';
+          if (navToggle) navToggle.style.display = 'none';
+        } else {
+          if (navToggle) navToggle.style.display = 'flex';
+        }
+      }
+      
+      window.addEventListener('resize', handleResize);
+      handleResize();
+      
+      // ========== GESTION DU THÈME ==========
+      const themeBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
       const storageKey = 'vaudree_theme';
 
-      // Images for theme icons
       const sunIcon = "https://cdn-icons-png.flaticon.com/512/1164/1164954.png";
       const moonIcon = "https://cdn-icons-png.flaticon.com/512/1163/1163661.png";
 
-      // Load theme from local storage
       const saved = localStorage.getItem(storageKey);
       if(saved === 'dark') {
         body.classList.add('dark');
-        icon.src = moonIcon;
+        themeIcon.src = moonIcon;
       } else {
         body.classList.remove('dark');
-        icon.src = sunIcon;
+        themeIcon.src = sunIcon;
       }
 
       function toggleTheme() {
         body.classList.toggle('dark');
         const isDark = body.classList.contains('dark');
         localStorage.setItem(storageKey, isDark ? 'dark' : 'light');
-        icon.src = isDark ? moonIcon : sunIcon;
-        btn.setAttribute('aria-pressed', isDark);
+        themeIcon.src = isDark ? moonIcon : sunIcon;
+        themeBtn.setAttribute('aria-pressed', isDark);
       }
 
-      btn.addEventListener('click', toggleTheme);
+      if (themeBtn) {
+        themeBtn.addEventListener('click', toggleTheme);
+      }
       
-      // Theme button in floating actions
-      const themeToggleBtn = document.getElementById('themeToggleBtn');
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', toggleTheme);
       }
 
-      // ========== STICKY NAVIGATION ==========
-      const nav = document.querySelector('nav');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-          nav.classList.add('scrolled');
-        } else {
-          nav.classList.remove('scrolled');
-        }
-      });
-
-      // ========== MOBILE MENU ==========
-      const toggle = document.querySelector('.nav-toggle');
-      const links = document.querySelector('.nav-links');
-      if (toggle && links) {
-        toggle.addEventListener('click', () => {
-          links.classList.toggle('show');
-          toggle.setAttribute('aria-expanded', links.classList.contains('show'));
-        });
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-          if (!nav.contains(e.target)) {
-            links.classList.remove('show');
-            toggle.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      // ========== LAZY LOADING IMAGES ==========
+      // ========== LAZY LOADING DES IMAGES ==========
       const images = document.querySelectorAll('img[data-src]');
       const imageObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
@@ -1552,7 +2292,7 @@
 
       images.forEach(img => imageObserver.observe(img));
 
-      // ========== SCROLL ANIMATION ==========
+      // ========== ANIMATION AU SCROLL ==========
       const sections = document.querySelectorAll('section');
       const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1564,38 +2304,94 @@
 
       sections.forEach(section => sectionObserver.observe(section));
 
-      // ========== FORM MANAGEMENT ==========
+      // ========== GESTION DES FORMULAIRES ==========
+      const RELAY_URL = 'https://script.google.com/macros/s/AKfycbzXen9dOpO1mTNLge5T1pz2hFPXmG7fR9rPAGoNKj6j9ky5Njp3qphzv7p22I6eSq6YlQ/exec';
       function attachFormUX(formId, messageElId, sendingText, successText) {
         const form = document.getElementById(formId);
         const messageEl = document.getElementById(messageElId);
         if(!form || !messageEl) return;
         
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
+          // On gère l'envoi nous-mêmes (sinon le navigateur quitte la page et coupe l'envoi)
           e.preventDefault();
-          
-          // Basic validation
-          if (!validateForm(form)) return;
+          // Validation
+          if (!validateForm(form)) {
+            return;
+          }
           
           messageEl.style.display = 'block';
           messageEl.style.background = '#eef';
           messageEl.style.color = '#024';
-          messageEl.textContent = sendingText || 'Sending...';
+          messageEl.textContent = sendingText || 'Envoi en cours...';
           
-          // Simulate sending (replace with real sending)
-          setTimeout(() => {
-            messageEl.style.background = '#e6ffed';
-            messageEl.style.color = '#064';
-            messageEl.textContent = successText || 'Thank you! Your form is being processed.';
-            form.reset();
+          const formData = new FormData(form);
+          
+          try {
+            const response = await fetch(form.action, {
+              method: 'POST',
+              body: formData,
+              headers: {
+                'Accept': 'application/json'
+              }
+            });
             
-            // Redirect to confirmation page if needed
-            // window.location.href = 'confirmation.html';
-          }, 2000);
+            if (response.ok) {
+              // Copie vers le relais Google (notification GSM). Ne bloque jamais le client.
+              try { if (RELAY_URL) fetch(RELAY_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(formData) }).catch(function(){}); } catch (_) {}
+              messageEl.style.background = '#e6ffed';
+              messageEl.style.color = '#064';
+              messageEl.textContent = successText || 'Thank you! Your form has been sent successfully.';
+              if (formId === 'reservationForm' && window.showPrecommande) { try { window.showPrecommande(formData); } catch (_) {} }
+              
+              setTimeout(() => {
+                form.reset();
+              }, 1000);
+              
+              setTimeout(() => {
+                messageEl.style.display = 'none';
+              }, 5000);
+            } else {
+              throw new Error('Erreur lors de l\'envoi');
+            }
+          } catch (error) {
+            messageEl.style.background = '#ffe6e6';
+            messageEl.style.color = '#d00';
+            messageEl.textContent = 'Sending failed. Please try again or call us on 04 223 18 80.';
+          }
         });
       }
-      
+
+
+      // ========== PROPOSITION DE PRÉCOMMANDE APRÈS UNE RÉSERVATION ==========
+      window.showPrecommande = function (fd) {
+        var box = document.getElementById('preCmd'); if (!box) return;
+        var t = String(fd.get('time') || ''), n = parseInt(fd.get('people'), 10) || 0, h = parseInt(t.split(':')[0], 10);
+        var raisons = [], qs = '?' + ['nom=' + encodeURIComponent(fd.get('name') || ''), 'email=' + encodeURIComponent(fd.get('email') || ''), 'tel=' + encodeURIComponent(fd.get('phone') || ''), 'date=' + encodeURIComponent(fd.get('date') || ''), 'heure=' + encodeURIComponent(t), 'pers=' + n].join('&');
+        if (h >= 11 && h < 15) raisons.push('⏱️ <b>Short on time at lunch?</b> Pre-order: your dishes are ready when you arrive.');
+        if (h >= 17) raisons.push('🎭 <b>A show afterwards?</b> Pre-order: you are served on time, without waiting.');
+        raisons.push('🍽️ <b>Prefer to choose at your leisure?</b> Pick your dishes from home, your table is waiting.');
+        var st = 'display:block;margin-top:12px;padding:12px 16px;border-radius:999px;text-align:center;font-weight:700;text-decoration:none;';
+        var html = '<div style="margin-top:16px;padding:16px;border:2px solid #d6b36a;border-radius:14px;background:#fff8e6;color:#3a2f10;text-align:left;">'
+          + '<div style="font-size:1.15rem;font-weight:800;margin-bottom:8px;">✨ Save time: make your pre-order</div>'
+          + '<ul style="margin:0 0 6px;padding-left:0;list-style:none;line-height:1.5;">' + raisons.map(function (x) { return '<li style="margin:6px 0">' + x + '</li>'; }).join('') + '</ul>'
+          + '<a href="commande-table-vaudree2.html' + qs + '" style="' + st + 'background:#c19225;color:#17130b;">Make my pre-order</a>';
+        if (n >= 5) {
+          html += '<div style="margin-top:16px;padding:14px;border-radius:12px;background:#fff;border:1px solid #e3cf9a;">'
+            + '<div style="font-weight:800;margin-bottom:6px;">👥 There are ' + n + ' of you: group pre-order</div>'
+            + '<ol style="margin:0 0 4px;padding-left:20px;line-height:1.5;">'
+            + '<li><b>You (the organiser)</b> create the group, 1 minute.</li>'
+            + '<li><b>You receive a link</b> by e-mail and send it to your guests.</li>'
+            + '<li><b>Everyone chooses their dishes</b> at home before the deadline.</li>'
+            + '<li><b>We receive everything combined</b>: nothing left to collect.</li></ol>'
+            + '<a href="reservation-groupe.html' + qs + '" style="' + st + 'background:transparent;border:2px solid #c19225;color:#3a2f10;">Create the group pre-order</a></div>';
+        }
+        html += '<div style="margin-top:10px;font-size:.85rem;opacity:.8;">Your details are filled in automatically. Optional: your reservation is already saved.</div></div>';
+        box.innerHTML = html; box.style.display = 'block';
+        setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+      };
+
       function validateForm(form) {
-        const inputs = form.querySelectorAll('input[required], textarea[required]');
+        const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
         let isValid = true;
         
         inputs.forEach(input => {
@@ -1610,36 +2406,38 @@
         return isValid;
       }
 
-      attachFormUX('reservationForm', 'reservationMessage', 'Sending reservation...', 'Reservation sent - thank you! We will contact you for confirmation.');
-      attachFormUX('commandeForm', 'formMessage', 'Sending order...', 'Order sent - thank you! We are preparing your meal.');
+      attachFormUX('reservationForm', 'reservationMessage', 
+        'Sending your reservation...', 
+        '✅ Reservation saved! You will receive a confirmation e-mail within a minute (please check your spam folder).');
 
-      // ========== DATE VALIDATION ==========
+
+
+      // ========== VALIDATION DES DATES ==========
       const dateInput = document.getElementById('date');
       if (dateInput) {
         const today = new Date().toISOString().split('T')[0];
         dateInput.min = today;
       }
 
-      // ========== SUGGESTION POPUP ==========
+      // ========== POPUP SUGGESTION ==========
       const popup = document.getElementById('suggestion-popup');
       const closeBtn = document.getElementById('close-popup');
       const title = document.getElementById('popup-title');
       const text = document.getElementById('popup-text');
       const shownKey = 'vaudree_popup_shown';
 
-      // Various suggestions
       const suggestions = [
         { 
           title: "Chef's Suggestion", 
-          text: "Discover our <strong>carbonnade with Liège beer</strong>, simmered for hours and served with our crispy homemade fries!" 
+          text: "Discover our top-quality meats, served on a hot stone or grilled, accompanied by the sublime Chimay Blue on tap. An authentic taste experience!" 
         },
         { 
-          title: "Today's Special", 
-          text: "Try our <strong>Liège burger</strong> with Herve cheese, caramelized onions and a special sauce, served with a fresh craft beer!" 
+          title: "House Specialty", 
+          text: "Discover our top-quality meats, served on a hot stone or grilled, accompanied by the sublime Chimay Blue on tap. An authentic taste experience!" 
         },
         { 
-          title: "New Arrival", 
-          text: "Our revisited <strong>chicken waterzooi</strong> with seasonal vegetables and a touch of fresh cream. A comforting dish par excellence!" 
+          title: "Notre Expertise", 
+          text: "Discover our top-quality meats, served on a hot stone or grilled, accompanied by the sublime Chimay Blue on tap. An authentic taste experience!" 
         }
       ];
 
@@ -1647,7 +2445,6 @@
       title.innerHTML = s.title;
       text.innerHTML = s.text;
 
-      // Show popup if not already shown in session
       if (!sessionStorage.getItem(shownKey)) {
         setTimeout(() => {
           popup.style.display = 'flex';
@@ -1656,7 +2453,6 @@
         }, 3000);
       }
 
-      // Close popup
       closeBtn.addEventListener('click', () => {
         popup.style.display = 'none';
         popup.setAttribute('aria-hidden', 'true');
@@ -1669,14 +2465,19 @@
         }
       });
 
-      // ========== SOUND MANAGEMENT ==========
+      function fermerPopup() {
+        const popup = document.getElementById('suggestion-popup');
+        popup.style.display = 'none';
+        popup.setAttribute('aria-hidden', 'true');
+      }
+
+      // ========== GESTION DU SON ==========
       const musique = document.getElementById('musique');
       const sonBtn = document.getElementById('son');
       
       if (musique && sonBtn) {
         musique.volume = 0.3;
 
-        // Enable sound after first click on page
         document.addEventListener('click', () => {
           if (musique.muted) {
             musique.muted = false;
@@ -1685,14 +2486,13 @@
           }
         }, { once: true });
 
-        // Button to enable/disable sound
         sonBtn.addEventListener('click', () => {
           musique.muted = !musique.muted;
           sonBtn.textContent = musique.muted ? '🔇' : '🔊';
         });
       }
 
-      // ========== LANGUAGE SELECTOR ==========
+      // ========== SELECTEUR DE LANGUE ==========
       const langSwitch = document.getElementById('lang-switch');
       if (langSwitch) {
         langSwitch.addEventListener('change', (e) => {
@@ -1703,14 +2503,14 @@
         });
       }
 
-      // ========== PROMO NOTIFICATION ==========
+      // ========== NOTIFICATION PROMO ==========
       function showPromoNotification() {
         if (!localStorage.getItem('promo_shown')) {
           const notification = document.createElement('div');
           notification.className = 'promo-notification';
           notification.innerHTML = `
-            <p>🎉 Special offer -15% on your first online order!</p>
-            <p style="font-size:0.9rem; margin-top:5px;">Code: WELCOME15</p>
+            <p>🎉 Special offer: 15% off your first online order!</p>
+            <p style="font-size:0.9rem; margin-top:5px;">Code: BIENVENUE15</p>
             <button class="close-notif">×</button>
           `;
           document.body.appendChild(notification);
@@ -1721,7 +2521,6 @@
             localStorage.setItem('promo_shown', 'true');
           });
           
-          // Auto close after 8 seconds
           setTimeout(() => {
             if (notification.parentNode) {
               notification.remove();
@@ -1731,102 +2530,58 @@
         }
       }
       
-      // Show notification after 2 seconds
       setTimeout(showPromoNotification, 2000);
 
-      // ========== GOOGLE MAPS ==========
-      window.initMap = function() {
-        const location = { lat: 50.63827, lng: 5.56365 };
+      // ========== CARTE GOOGLE MAPS SÉCURISÉE ==========
+      const loadMapBtn = document.getElementById('loadMapBtn');
+      if (loadMapBtn) {
+        loadMapBtn.addEventListener('click', function() {
+          loadSecureGoogleMap();
+          this.style.display = 'none';
+        });
+      }
+
+      function loadSecureGoogleMap() {
+        // ICI: Charger la clé depuis votre serveur (méthode sécurisée)
+        // Pour l'instant, on utilise un fallback
         const mapEl = document.getElementById('map');
-        if (!mapEl || !window.google) return;
+        mapEl.innerHTML = `
+          <div style="padding:40px;text-align:center;color:var(--muted);">
+            <h3 style="color:var(--brand);margin-bottom:15px;">Le Vaudrée 2</h3>
+            <p>Rue Saint-Gilles 149, 4000 Liège</p>
+            <a href="https://maps.google.com/maps?q=Rue+Saint-Gilles+149+Liège" target="_blank" rel="noopener noreferrer"
+               style="display:inline-block;margin-top:15px;padding:10px 20px;background:var(--brand);color:white;text-decoration:none;border-radius:var(--radius);">
+              View on Google Maps
+            </a>
+          </div>
+        `;
+      }
 
-        const map = new google.maps.Map(mapEl, {
-          zoom: 16,
-          center: location,
-          styles: [
-            {
-              "featureType": "poi",
-              "stylers": [{ "visibility": "off" }]
-            }
-          ]
-        });
-
-        // Create custom marker
-        const marker = new google.maps.Marker({
-          position: location,
-          map: map,
-          title: 'Le Vaudrée 2 - Saint-Gilles',
-          icon: {
-            url: 'data:image/svg+xml;base64,' + btoa(`
-              <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="20" cy="20" r="18" fill="#d4af37" stroke="#b22222" stroke-width="2"/>
-                <text x="20" y="26" text-anchor="middle" fill="white" font-family="Arial" font-size="14">V2</text>
-              </svg>
-            `)
-          }
-        });
-
-        // Info window
-        const infoWindow = new google.maps.InfoWindow({
-          content: `
-            <div style="padding:10px;max-width:200px;">
-              <h3 style="margin:0 0 8px 0;color:#d4af37;">Le Vaudrée 2</h3>
-              <p style="margin:0 0 10px 0;">Rue Saint-Gilles 149<br>4000 Liège</p>
-              <a href="https://maps.google.com/maps?q=Le+Vaudrée+2+Liège" target="_blank" 
-                 style="background:#d4af37;color:white;padding:5px 10px;text-decoration:none;border-radius:4px;font-size:12px;">
-                Get Directions
-              </a>
-            </div>
-          `
-        });
-
-        marker.addListener('click', () => {
-          infoWindow.open(map, marker);
-        });
-      };
-
-      // Fallback if map doesn't load
+      // Fallback si la carte ne charge pas
       setTimeout(() => {
         const mapEl = document.getElementById('map');
-        if (mapEl && mapEl.children.length === 0) {
-          mapEl.innerHTML = `
-            <div style="padding:40px;text-align:center;color:var(--muted);background:#f5f5f5;border-radius:var(--radius);">
-              <h3 style="color:var(--brand);margin-bottom:15px;">Le Vaudrée 2</h3>
-              <p>Rue Saint-Gilles 149, 4000 Liège</p>
-              <a href="https://maps.google.com/maps?q=Rue+Saint-Gilles+149+Liège" target="_blank" 
-                 style="display:inline-block;margin-top:15px;padding:10px 20px;background:var(--brand);color:white;text-decoration:none;border-radius:var(--radius);">
-                View on Google Maps
-              </a>
-            </div>
-          `;
+        if (mapEl && mapEl.querySelector('#loadMapBtn')) {
+          // La carte n'a pas encore été chargée
         }
       }, 5000);
     }
   </script>
-
-  <!-- Google Maps API -->
-  <script async defer 
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBQGdZIvj6_mcZ8m1sCZaWjQZHsV4R0lCU&callback=initMap">
-  </script>
-
-  <!-- Google Analytics (to customize) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'GA_MEASUREMENT_ID');
-  </script>
-
-  <noscript>
-    <style>
+<!-- IMPORTANT: Retirer la clé API Google Maps de ce fichier -->
+<!-- Déplacer la dans un fichier sécurisé sur votre serveur -->
+<!-- <script async defer 
+    src="https://maps.googleapis.com/maps/api/js?key=VOTRE_CLE_ICI&callback=initMap">
+  </script> -->
+<noscript>
+<style>
       .gallery img { opacity: 1; transform: none; }
       header { background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)), url('images/fond_header.jpg') center/cover no-repeat; }
       section { opacity: 1; transform: none; }
+      .nav-toggle { display: none; }
+      .nav-links { display: flex !important; }
     </style>
-    <div style="padding:15px;text-align:center;background:#fff3cd;color:#856404;position:fixed;top:0;left:0;right:0;z-index:9999;">
-      JavaScript disabled - some features (animations, interactive map) are limited.
+<div style="padding:15px;text-align:center;background:#fff3cd;color:#856404;position:fixed;top:0;left:0;right:0;z-index:9999;">
+      JavaScript is disabled — some features (animations, interactive map) are limited.
     </div>
-  </noscript>
+</noscript>
 </body>
 </html>
