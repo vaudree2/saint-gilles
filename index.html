@@ -1678,12 +1678,12 @@
       <a href="accueil-qr.html">Menu</a>
       <a href="#reservation">Réservation</a>
       <a href="commande-table-vaudree2.html">Précommande</a>
-    
+      <a href="livraison.html">Livraison/Emporter</a>
       <a href="groupe.html">Groupes</a>
      
 <a href="evenement.html">Événements</a>
 <a href="boutique.html">Beer Shop</a>
-
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSc-kEHbXZboc2y2OqcDSwUFfnuhkFhrWKdjoYBxpM8kRUB2nA/viewform" target="_blank" rel="noopener noreferrer">Le Club Vaudrée 2</a>
 <a href="#contact">Contact</a>
 
       
@@ -2714,5 +2714,51 @@
       JavaScript désactivé — certaines fonctionnalités (animations, carte interactive) sont limitées.
     </div>
   </noscript>
+
+<script>
+/* ===== Réservation : jours de fermeture et heures contrôlés (mêmes horaires que la précommande) ===== */
+(function(){
+  var H={0:[],1:[],2:[["11:30","14:30"],["18:00","23:00"]],3:[["11:30","14:30"],["18:00","23:00"]],4:[["11:30","14:30"],["18:00","23:00"]],5:[["11:30","14:30"],["18:00","01:00"]],6:[["11:30","15:00"],["18:00","01:00"]]};
+  var EXC={"12-25":[],"01-01":[],"12-31":[["18:00","02:00"]]};
+  var LAST_BEFORE_CLOSE=60, JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  var d=document.getElementById('date'), t=document.getElementById('time'), f=document.getElementById('reservationForm');
+  if(!d||!t||!f) return;
+  t.removeAttribute('min'); t.removeAttribute('max');
+  var msg=document.createElement('div'); msg.id='resCheck'; msg.setAttribute('aria-live','polite');
+  msg.style.cssText='display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:#fff0f0;color:#8a1c1c;font-size:.95rem;line-height:1.4;';
+  t.parentNode.appendChild(msg);
+  function mm(s){var a=s.split(':');return +a[0]*60+ +a[1];}
+  function hh(m){m=(m%1440+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');}
+  function services(ds){ if(EXC[ds.slice(5)])return EXC[ds.slice(5)]; if(EXC[ds])return EXC[ds]; return H[new Date(ds+'T12:00:00Z').getUTCDay()]||[]; }
+  function shift(ds,n){var p=ds.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10);}
+  function longD(ds){var x=new Date(ds+'T12:00:00Z');return JOURS[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1);}
+  function nextOpen(ds){for(var i=1;i<=14;i++){var n=shift(ds,i);if(services(n).length)return n;}return null;}
+  function check(){
+    var ds=d.value, ts=t.value, err='';
+    if(ds){
+      var sv=services(ds);
+      if(!sv.length){
+        var nx=nextOpen(ds);
+        err='Nous sommes fermés le '+longD(ds)+'. (Fermé le dimanche, le lundi et certains jours fériés.)'+(nx?' Prochaine date possible : '+longD(nx)+'.':'');
+      } else if(ts){
+        var m=mm(ts), ok=false;
+        sv.forEach(function(x){var s=mm(x[0]),e=mm(x[1]);if(e<=s)e+=1440;
+          if(m>=s&&m<=e-LAST_BEFORE_CLOSE) ok=true;
+          if(m+1440>=s&&m+1440<=e-LAST_BEFORE_CLOSE) ok=true; /* après minuit */
+        });
+        if(!ok) err='À cette heure-là, nous ne prenons pas de réservation le '+longD(ds)+'. Horaires : '+sv.map(function(x){return hh(mm(x[0]))+' – '+hh(mm(x[1]));}).join(' et ')+' (dernière réservation 1 h avant la fermeture).';
+      }
+    }
+    d.setCustomValidity(err&&!ts?err:''); t.setCustomValidity(err&&ts?err:'');
+    if(err){msg.textContent=err;msg.style.display='block';} else {msg.style.display='none';}
+    return !err;
+  }
+  d.addEventListener('change',check); t.addEventListener('change',check); t.addEventListener('input',check);
+  document.addEventListener('submit',function(e){
+    if(e.target!==f) return;
+    if(!check()){ e.preventDefault(); e.stopImmediatePropagation(); msg.scrollIntoView({block:'center',behavior:'smooth'}); }
+  },true);
+})();
+</script>
 </body>
 </html>
