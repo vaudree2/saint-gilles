@@ -213,11 +213,11 @@ body{background:linear-gradient(rgba(10,8,5,.90),rgba(10,8,5,.95)),url('images/c
     HORAIRES: {
       0: [],                              // Dimanche : fermé
       1: [],
-      2: [["11:30", "14:30"], ["18:00", "23:00"]],
-      3: [["11:30", "14:30"], ["18:00", "23:00"]],
-      4: [["11:30", "14:30"], ["18:00", "23:00"]],
-      5: [["11:30", "14:30"], ["18:00", "01:00"]],
-      6: [["11:30", "15:00"], ["18:00", "01:00"]]
+      2: [["11:30", "14:30"], ["17:30","23:00"]],
+      3: [["11:30", "14:30"], ["17:30","23:00"]],
+      4: [["11:30", "14:30"], ["17:30","23:00"]],
+      5: [["11:30", "14:30"], ["17:30","01:00"]],
+      6: [["11:30", "15:00"], ["17:30","01:00"]]
     },
     /* "MM-JJ" = chaque année · "AAAA-MM-JJ" = date précise · [] = fermé */
     EXCEPTIONS: { "12-25": [], "01-01": [], "12-31": [["18:00", "02:00"]] },
@@ -396,9 +396,9 @@ window.MENU = [
    { type: "plat", nom: "Nom du plat", prix: 22, desc: "Description courte", du: "2026-11-02", au: "2026-11-08", service: "tous" },
 */
 window.SUGGESTIONS = [
-  { type: "plat",    nom: "Chicons au gratin traditionnel", prix: 18,  desc: "",  du: "2026-11-22", au: "2026-12-05", service: "tous" },
-  { type: "plat",    nom: "Waterzooi de poulet",             prix: 21,  desc: "",  du: "2026-11-22", au: "2026-12-05", service: "tous" }
-  // EXEMPLES À MODIFIER (valables jusqu'au 31/10, puis ils disparaissent tout seuls)
+  { type: "plat",    nom: "Tagliata de bœuf irlandais", prix: 29,  desc: "Accompagnement au choix : frites, pâtes fraîches ou croquettes (gratin de pommes de terre : + 5 €)",  du: "2026-12-13", au: "2026-12-19", service: "tous" },
+  { type: "plat",    nom: "Osso bucco",                 prix: 29,  desc: "Accompagnement au choix : frites, pâtes fraîches ou croquettes (gratin de pommes de terre : + 5 €)",  du: "2026-12-13", au: "2026-12-19", service: "tous" }
+  // Pour ajouter une suggestion : copiez une ligne ci-dessus, changez le nom, le prix et les dates (du / au)
 ];
 
 </script>
